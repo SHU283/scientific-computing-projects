@@ -9,10 +9,9 @@
 建议快速查看顺序：
 
 1. [01_high_order_euler_cpu_gpu_research](01_high_order_euler_cpu_gpu_research/)
-   - 毕业论文/研究项目，包含 Report 1 和 Report 2 的代码、实验与报告，展示数值方法、C++、OpenMP、CUDA 和性能分析。
-   - [Report 1](01_high_order_euler_cpu_gpu_research/report1/)：Godunov、MUSCL-Hancock、WENO-2，及 Stage A–D 验证、后端一致性和性能结果。
-   - [Report 2](01_high_order_euler_cpu_gpu_research/report2/)：HLLC 主实现、HLL/Rusanov 对照、WENO-2/WENO-3/ADER-3、正式实验数据、图表和独立报告 LaTeX 源码。
-   - 从[构建与复现说明](01_high_order_euler_cpu_gpu_research/README.md)开始阅读。
+   - 高阶 Euler 有限体积求解器，支持 Serial、OpenMP 和 CUDA。重点研究二维 WENO-3 的 CFL 规约、通量计算、寄存器压力和 RK3 融合。
+   - [构建与复现](01_high_order_euler_cpu_gpu_research/README.md) · [CUDA 源码导读](01_high_order_euler_cpu_gpu_research/src/backends/README.md) · [优化实验总览](01_high_order_euler_cpu_gpu_research/docs/optimizations/OPTIMIZATION_SUMMARY.md)
+   - [A100 同卡对照](01_high_order_euler_cpu_gpu_research/docs/optimizations/OPT-11-RK-Fusion.md#same-gpu)中，1024² 网格的完整求解器均值由 306.809 ms 降至 263.868 ms，耗时降低 14.00%。
 
 2. `02_shock_bubble_cuda_cpu_gpu_solver`
    - 重点体现 CUDA 版本实现、CPU/GPU 结果对比、运行时间对比和二维激波-气泡算例。
@@ -22,19 +21,16 @@
    - 重点体现从串行程序扩展到 OpenMP 与 MPI 并行版本，包括域分解、halo exchange、强/弱扩展测试和并行效率分析。
    - 侧重展示 HPC/并行计算方向的实现与性能分析。
 
-项目 01 包含 Report 1 和 Report 2 的代码、实验数据、图表及复现说明。项目 02、03 包含代表性结果、图像、CSV 和后处理脚本。
+项目 01 提供求解器源码、消融实验脚本、优化报告与可离线核验的配对计时记录。项目 02、03 包含代表性结果、图像、CSV 和后处理脚本。
 
 This repository contains three selected scientific-computing / CFD projects.
 
 ## Projects
 
 1. [01_high_order_euler_cpu_gpu_research](01_high_order_euler_cpu_gpu_research/)
-   - MPhil Scientific Computing research project with Report 1 and Report 2 implementations and experiments.
-   - Finite-volume methods for compressible Euler equations.
-   - Serial CPU, OpenMP, and CUDA backend comparison.
-   - [Report 1](01_high_order_euler_cpu_gpu_research/report1/): Godunov, MUSCL-Hancock, WENO-2, and Stage A–D validation and performance evidence.
-   - [Report 2](01_high_order_euler_cpu_gpu_research/report2/): the official HLLC route, the HLL/Rusanov comparison, WENO-2/WENO-3/ADER-3, canonical data, figures, and standalone report source.
-   - Includes build guides and experiment reproduction commands.
+   - High-order finite-volume solvers for the compressible Euler equations, with serial C++, OpenMP and CUDA backends.
+   - WENO-3 experiments cover CFL reductions, register pressure, memory layout and SSPRK3 fusion. Includes Nsight analysis and paired A100 measurements.
+   - [Build and run](01_high_order_euler_cpu_gpu_research/README.md) · [CUDA implementation](01_high_order_euler_cpu_gpu_research/src/backends/) · [A100 results](01_high_order_euler_cpu_gpu_research/results/stepwise/a100-pair-KDzdFfkp/pair/summary.csv)
 
 2. `02_shock_bubble_cuda_cpu_gpu_solver`
    - CUDA/CPU comparison project for a 2D shock-bubble benchmark.

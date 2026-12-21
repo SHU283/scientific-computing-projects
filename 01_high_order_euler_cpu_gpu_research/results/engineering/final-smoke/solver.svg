@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="496">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="monospace" font-size="13" fill="#17334B">
+<text x="10" y="20">FP64 / Solver median (ms)     Longer bar = longer duration</text>
+<text x="10" y="44">gaussian_advection_2d / 33x31 / B1</text>
+<rect x="420" y="32" width="119.03" height="14" fill="#768DA1"/>
+<text x="798" y="44">218.91404</text>
+<text x="10" y="68">gaussian_advection_2d / 33x31 / E0</text>
+<rect x="420" y="56" width="365.00" height="14" fill="#768DA1"/>
+<text x="798" y="68">671.30913</text>
+<text x="10" y="92">gaussian_advection_2d / 33x31 / A01</text>
+<rect x="420" y="80" width="88.17" height="14" fill="#087E80"/>
+<text x="798" y="92">162.15356</text>
+<text x="10" y="116">gaussian_advection_2d / 33x31 / A03</text>
+<rect x="420" y="104" width="144.96" height="14" fill="#087E80"/>
+<text x="798" y="116">266.61657</text>
+<text x="10" y="140">gaussian_advection_2d / 33x31 / A06</text>
+<rect x="420" y="128" width="119.39" height="14" fill="#087E80"/>
+<text x="798" y="140">219.58925</text>
+<text x="10" y="164">gaussian_advection_2d / 33x31 / A07s</text>
+<rect x="420" y="152" width="83.23" height="14" fill="#087E80"/>
+<text x="798" y="164">153.08113</text>
+<text x="10" y="188">gaussian_advection_2d / 33x31 / A10</text>
+<rect x="420" y="176" width="100.53" height="14" fill="#087E80"/>
+<text x="798" y="188">184.88852</text>
+<text x="10" y="212">gaussian_advection_2d / 33x31 / EF</text>
+<rect x="420" y="200" width="81.46" height="14" fill="#087E80"/>
+<text x="798" y="212">149.82777</text>
+<text x="10" y="236">gaussian_advection_2d / 33x31 / A07</text>
+<rect x="420" y="224" width="102.70" height="14" fill="#087E80"/>
+<text x="798" y="236">188.88683</text>
+<text x="10" y="260">gaussian_advection_2d / 33x31 / A08</text>
+<rect x="420" y="248" width="142.25" height="14" fill="#087E80"/>
+<text x="798" y="260">261.62943</text>
+<text x="10" y="284">gaussian_advection_2d / 33x31 / F2</text>
+<rect x="420" y="272" width="212.99" height="14" fill="#087E80"/>
+<text x="798" y="284">391.74031</text>
+<text x="10" y="308">gaussian_advection_2d / 33x31 / A13</text>
+<rect x="420" y="296" width="69.62" height="14" fill="#087E80"/>
+<text x="798" y="308">128.04170</text>
+<text x="10" y="332">gaussian_advection_2d / 33x31 / FIP</text>
+<rect x="420" y="320" width="106.82" height="14" fill="#087E80"/>
+<text x="798" y="332">196.46851</text>
+<text x="10" y="356">gaussian_advection_2d / 33x31 / T1</text>
+<rect x="420" y="344" width="75.20" height="14" fill="#087E80"/>
+<text x="798" y="356">138.30585</text>
+<text x="10" y="380">gaussian_advection_2d / 33x31 / Full</text>
+<rect x="420" y="368" width="74.09" height="14" fill="#087E80"/>
+<text x="798" y="380">136.26698</text>
+<text x="10" y="404">gaussian_advection_2d / 33x31 / Batch</text>
+<rect x="420" y="392" width="119.95" height="14" fill="#087E80"/>
+<text x="798" y="404">220.61397</text>
+<text x="10" y="428">gaussian_advection_2d / 33x31 / CF1</text>
+<rect x="420" y="416" width="108.15" height="14" fill="#087E80"/>
+<text x="798" y="428">198.90607</text>
+<text x="10" y="452">gaussian_advection_2d / 33x31 / CF2</text>
+<rect x="420" y="440" width="85.28" height="14" fill="#087E80"/>
+<text x="798" y="452">156.85040</text>
+<text x="10" y="476">gaussian_advection_2d / 33x31 / TB2</text>
+<rect x="420" y="464" width="94.95" height="14" fill="#087E80"/>
+<text x="798" y="476">174.64039</text>
+</g></svg>

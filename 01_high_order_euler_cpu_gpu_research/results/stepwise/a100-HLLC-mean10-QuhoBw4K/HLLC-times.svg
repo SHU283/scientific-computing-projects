@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="622" viewBox="0 0 1080 622" role="img" aria-labelledby="head desc">
+<title id="head">HLLC 八种组合的耗时变化</title>
+<desc id="desc">每行比较同一网格、同一阶段相对 H0 的耗时降幅。蓝绿色表示更快，橙色表示更慢，边框标出最快项。</desc>
+<rect width="1080" height="622" fill="white"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#133347">
+<text x="30" y="38" text-anchor="start" font-size="24" fill="#163749" font-weight="700">HLLC 八种组合相对 H0 的耗时降幅</text>
+<text x="30" y="66" text-anchor="start" font-size="16" fill="#163749" font-weight="400">三档网格均使用 W2。预热 5 次，取 10 次算术平均。正值表示节省时间，边框标出每行最快配置。</text>
+<text x="276" y="107" text-anchor="middle" font-size="17" fill="#163749" font-weight="700">H0</text>
+<text x="276" y="131" text-anchor="middle" font-size="13" fill="#163749" font-weight="400">原始</text>
+<text x="376" y="107" text-anchor="middle" font-size="17" fill="#163749" font-weight="700">H1</text>
+<text x="376" y="131" text-anchor="middle" font-size="13" fill="#163749" font-weight="400">原始量</text>
+<text x="476" y="107" text-anchor="middle" font-size="17" fill="#163749" font-weight="700">H2</text>
+<text x="476" y="131" text-anchor="middle" font-size="13" fill="#163749" font-weight="400">倒数</text>
+<text x="576" y="107" text-anchor="middle" font-size="17" fill="#163749" font-weight="700">H3</text>
+<text x="576" y="131" text-anchor="middle" font-size="13" fill="#163749" font-weight="400">原始量+倒数</text>
+<text x="676" y="107" text-anchor="middle" font-size="17" fill="#163749" font-weight="700">H4</text>
+<text x="676" y="131" text-anchor="middle" font-size="13" fill="#163749" font-weight="400">延迟</text>
+<text x="776" y="107" text-anchor="middle" font-size="17" fill="#163749" font-weight="700">H5</text>
+<text x="776" y="131" text-anchor="middle" font-size="13" fill="#163749" font-weight="400">原始量+延迟</text>
+<text x="876" y="107" text-anchor="middle" font-size="17" fill="#163749" font-weight="700">H6</text>
+<text x="876" y="131" text-anchor="middle" font-size="13" fill="#163749" font-weight="400">倒数+延迟</text>
+<text x="976" y="107" text-anchor="middle" font-size="17" fill="#163749" font-weight="700">H7</text>
+<text x="976" y="131" text-anchor="middle" font-size="13" fill="#163749" font-weight="400">全部开启</text>
+<text x="28" y="214" text-anchor="start" font-size="18" fill="#163749" font-weight="700">256²</text>
+<text x="112" y="171" text-anchor="start" font-size="15" fill="#163749" font-weight="400">完整求解器</text>
+<rect x="228" y="146" width="96" height="38" rx="4" fill="#edf2f5" />
+<text x="276" y="171" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">基线</text>
+<rect x="328" y="146" width="96" height="38" rx="4" fill="rgb(232,243,241)" />
+<text x="376" y="171" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.69%</text>
+<rect x="428" y="146" width="96" height="38" rx="4" fill="rgb(224,239,238)" />
+<text x="476" y="171" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+1.01%</text>
+<rect x="528" y="146" width="96" height="38" rx="4" fill="rgb(189,224,220)" stroke="#10394a" stroke-width="2"/>
+<text x="576" y="171" text-anchor="middle" font-size="16" fill="#163749" font-weight="700">+2.42%</text>
+<rect x="628" y="146" width="96" height="38" rx="4" fill="rgb(247,184,146)" />
+<text x="676" y="171" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-9.17%</text>
+<rect x="728" y="146" width="96" height="38" rx="4" fill="rgb(250,248,247)" />
+<text x="776" y="171" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.13%</text>
+<rect x="828" y="146" width="96" height="38" rx="4" fill="rgb(249,227,214)" />
+<text x="876" y="171" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-1.72%</text>
+<rect x="928" y="146" width="96" height="38" rx="4" fill="rgb(250,239,232)" />
+<text x="976" y="171" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.85%</text>
+<text x="112" y="213" text-anchor="start" font-size="15" fill="#163749" font-weight="400">时间步累计</text>
+<rect x="228" y="188" width="96" height="38" rx="4" fill="#edf2f5" />
+<text x="276" y="213" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">基线</text>
+<rect x="328" y="188" width="96" height="38" rx="4" fill="rgb(245,248,247)" />
+<text x="376" y="213" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.21%</text>
+<rect x="428" y="188" width="96" height="38" rx="4" fill="rgb(199,229,225)" stroke="#10394a" stroke-width="2"/>
+<text x="476" y="213" text-anchor="middle" font-size="16" fill="#163749" font-weight="700">+2.01%</text>
+<rect x="528" y="188" width="96" height="38" rx="4" fill="rgb(226,240,239)" />
+<text x="576" y="213" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.94%</text>
+<rect x="628" y="188" width="96" height="38" rx="4" fill="rgb(249,221,204)" />
+<text x="676" y="213" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-2.18%</text>
+<rect x="728" y="188" width="96" height="38" rx="4" fill="rgb(249,231,221)" />
+<text x="776" y="213" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-1.40%</text>
+<rect x="828" y="188" width="96" height="38" rx="4" fill="rgb(250,242,238)" />
+<text x="876" y="213" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.58%</text>
+<rect x="928" y="188" width="96" height="38" rx="4" fill="rgb(239,245,244)" />
+<text x="976" y="213" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.45%</text>
+<text x="112" y="255" text-anchor="start" font-size="15" fill="#163749" font-weight="400">空间项累计</text>
+<rect x="228" y="230" width="96" height="38" rx="4" fill="#edf2f5" />
+<text x="276" y="255" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">基线</text>
+<rect x="328" y="230" width="96" height="38" rx="4" fill="rgb(250,248,248)" />
+<text x="376" y="255" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.12%</text>
+<rect x="428" y="230" width="96" height="38" rx="4" fill="rgb(180,220,216)" />
+<text x="476" y="255" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+2.77%</text>
+<rect x="528" y="230" width="96" height="38" rx="4" fill="rgb(179,220,216)" stroke="#10394a" stroke-width="2"/>
+<text x="576" y="255" text-anchor="middle" font-size="16" fill="#163749" font-weight="700">+2.80%</text>
+<rect x="628" y="230" width="96" height="38" rx="4" fill="rgb(248,199,169)" />
+<text x="676" y="255" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-3.86%</text>
+<rect x="728" y="230" width="96" height="38" rx="4" fill="rgb(249,222,206)" />
+<text x="776" y="255" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-2.11%</text>
+<rect x="828" y="230" width="96" height="38" rx="4" fill="rgb(250,239,233)" />
+<text x="876" y="255" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.80%</text>
+<rect x="928" y="230" width="96" height="38" rx="4" fill="rgb(250,250,250)" />
+<text x="976" y="255" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.02%</text>
+<text x="28" y="355" text-anchor="start" font-size="18" fill="#163749" font-weight="700">600²</text>
+<text x="112" y="312" text-anchor="start" font-size="15" fill="#163749" font-weight="400">完整求解器</text>
+<rect x="228" y="287" width="96" height="38" rx="4" fill="#edf2f5" />
+<text x="276" y="312" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">基线</text>
+<rect x="328" y="287" width="96" height="38" rx="4" fill="rgb(207,232,229)" />
+<text x="376" y="312" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+1.72%</text>
+<rect x="428" y="287" width="96" height="38" rx="4" fill="rgb(150,208,201)" stroke="#10394a" stroke-width="2"/>
+<text x="476" y="312" text-anchor="middle" font-size="16" fill="#163749" font-weight="700">+3.97%</text>
+<rect x="528" y="287" width="96" height="38" rx="4" fill="rgb(183,222,217)" />
+<text x="576" y="312" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+2.66%</text>
+<rect x="628" y="287" width="96" height="38" rx="4" fill="rgb(249,226,213)" />
+<text x="676" y="312" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-1.79%</text>
+<rect x="728" y="287" width="96" height="38" rx="4" fill="rgb(247,192,158)" />
+<text x="776" y="312" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-4.38%</text>
+<rect x="828" y="287" width="96" height="38" rx="4" fill="rgb(237,245,244)" />
+<text x="876" y="312" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.50%</text>
+<rect x="928" y="287" width="96" height="38" rx="4" fill="rgb(172,217,212)" />
+<text x="976" y="312" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+3.11%</text>
+<text x="112" y="354" text-anchor="start" font-size="15" fill="#163749" font-weight="400">时间步累计</text>
+<rect x="228" y="329" width="96" height="38" rx="4" fill="#edf2f5" />
+<text x="276" y="354" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">基线</text>
+<rect x="328" y="329" width="96" height="38" rx="4" fill="rgb(246,248,248)" />
+<text x="376" y="354" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.16%</text>
+<rect x="428" y="329" width="96" height="38" rx="4" fill="rgb(173,218,213)" stroke="#10394a" stroke-width="2"/>
+<text x="476" y="354" text-anchor="middle" font-size="16" fill="#163749" font-weight="700">+3.04%</text>
+<rect x="528" y="329" width="96" height="38" rx="4" fill="rgb(178,220,215)" />
+<text x="576" y="354" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+2.85%</text>
+<rect x="628" y="329" width="96" height="38" rx="4" fill="rgb(249,222,206)" />
+<text x="676" y="354" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-2.12%</text>
+<rect x="728" y="329" width="96" height="38" rx="4" fill="rgb(245,248,248)" />
+<text x="776" y="354" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.20%</text>
+<rect x="828" y="329" width="96" height="38" rx="4" fill="rgb(221,238,236)" />
+<text x="876" y="354" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+1.16%</text>
+<rect x="928" y="329" width="96" height="38" rx="4" fill="rgb(190,225,221)" />
+<text x="976" y="354" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+2.38%</text>
+<text x="112" y="396" text-anchor="start" font-size="15" fill="#163749" font-weight="400">空间项累计</text>
+<rect x="228" y="371" width="96" height="38" rx="4" fill="#edf2f5" />
+<text x="276" y="396" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">基线</text>
+<rect x="328" y="371" width="96" height="38" rx="4" fill="rgb(237,245,244)" />
+<text x="376" y="396" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.50%</text>
+<rect x="428" y="371" width="96" height="38" rx="4" fill="rgb(152,208,202)" stroke="#10394a" stroke-width="2"/>
+<text x="476" y="396" text-anchor="middle" font-size="16" fill="#163749" font-weight="700">+3.90%</text>
+<rect x="528" y="371" width="96" height="38" rx="4" fill="rgb(152,209,203)" />
+<text x="576" y="396" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+3.87%</text>
+<rect x="628" y="371" width="96" height="38" rx="4" fill="rgb(249,221,205)" />
+<text x="676" y="396" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-2.15%</text>
+<rect x="728" y="371" width="96" height="38" rx="4" fill="rgb(241,246,246)" />
+<text x="776" y="396" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.36%</text>
+<rect x="828" y="371" width="96" height="38" rx="4" fill="rgb(209,233,230)" />
+<text x="876" y="396" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+1.61%</text>
+<rect x="928" y="371" width="96" height="38" rx="4" fill="rgb(179,220,215)" />
+<text x="976" y="396" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+2.83%</text>
+<text x="28" y="496" text-anchor="start" font-size="18" fill="#163749" font-weight="700">1024²</text>
+<text x="112" y="453" text-anchor="start" font-size="15" fill="#163749" font-weight="400">完整求解器</text>
+<rect x="228" y="428" width="96" height="38" rx="4" fill="#edf2f5" />
+<text x="276" y="453" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">基线</text>
+<rect x="328" y="428" width="96" height="38" rx="4" fill="rgb(247,249,249)" />
+<text x="376" y="453" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.11%</text>
+<rect x="428" y="428" width="96" height="38" rx="4" fill="rgb(178,220,215)" stroke="#10394a" stroke-width="2"/>
+<text x="476" y="453" text-anchor="middle" font-size="16" fill="#163749" font-weight="700">+2.86%</text>
+<rect x="528" y="428" width="96" height="38" rx="4" fill="rgb(201,229,226)" />
+<text x="576" y="453" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+1.96%</text>
+<rect x="628" y="428" width="96" height="38" rx="4" fill="rgb(248,206,181)" />
+<text x="676" y="453" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-3.32%</text>
+<rect x="728" y="428" width="96" height="38" rx="4" fill="rgb(249,235,226)" />
+<text x="776" y="453" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-1.14%</text>
+<rect x="828" y="428" width="96" height="38" rx="4" fill="rgb(239,245,245)" />
+<text x="876" y="453" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+0.42%</text>
+<rect x="928" y="428" width="96" height="38" rx="4" fill="rgb(209,233,230)" />
+<text x="976" y="453" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+1.62%</text>
+<text x="112" y="495" text-anchor="start" font-size="15" fill="#163749" font-weight="400">时间步累计</text>
+<rect x="228" y="470" width="96" height="38" rx="4" fill="#edf2f5" />
+<text x="276" y="495" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">基线</text>
+<rect x="328" y="470" width="96" height="38" rx="4" fill="rgb(250,246,244)" />
+<text x="376" y="495" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.30%</text>
+<rect x="428" y="470" width="96" height="38" rx="4" fill="rgb(183,222,217)" />
+<text x="476" y="495" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+2.66%</text>
+<rect x="528" y="470" width="96" height="38" rx="4" fill="rgb(183,222,217)" stroke="#10394a" stroke-width="2"/>
+<text x="576" y="495" text-anchor="middle" font-size="16" fill="#163749" font-weight="700">+2.67%</text>
+<rect x="628" y="470" width="96" height="38" rx="4" fill="rgb(248,204,178)" />
+<text x="676" y="495" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-3.45%</text>
+<rect x="728" y="470" width="96" height="38" rx="4" fill="rgb(249,237,229)" />
+<text x="776" y="495" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.98%</text>
+<rect x="828" y="470" width="96" height="38" rx="4" fill="rgb(250,245,242)" />
+<text x="876" y="495" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.37%</text>
+<rect x="928" y="470" width="96" height="38" rx="4" fill="rgb(222,238,236)" />
+<text x="976" y="495" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+1.10%</text>
+<text x="112" y="537" text-anchor="start" font-size="15" fill="#163749" font-weight="400">空间项累计</text>
+<rect x="228" y="512" width="96" height="38" rx="4" fill="#edf2f5" />
+<text x="276" y="537" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">基线</text>
+<rect x="328" y="512" width="96" height="38" rx="4" fill="rgb(250,248,246)" />
+<text x="376" y="537" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.18%</text>
+<rect x="428" y="512" width="96" height="38" rx="4" fill="rgb(173,217,212)" />
+<text x="476" y="537" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+3.07%</text>
+<rect x="528" y="512" width="96" height="38" rx="4" fill="rgb(171,217,212)" stroke="#10394a" stroke-width="2"/>
+<text x="576" y="537" text-anchor="middle" font-size="16" fill="#163749" font-weight="700">+3.12%</text>
+<rect x="628" y="512" width="96" height="38" rx="4" fill="rgb(248,197,167)" />
+<text x="676" y="537" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-3.98%</text>
+<rect x="728" y="512" width="96" height="38" rx="4" fill="rgb(249,235,227)" />
+<text x="776" y="537" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-1.10%</text>
+<rect x="828" y="512" width="96" height="38" rx="4" fill="rgb(250,249,249)" />
+<text x="876" y="537" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">-0.06%</text>
+<rect x="928" y="512" width="96" height="38" rx="4" fill="rgb(216,235,233)" />
+<text x="976" y="537" text-anchor="middle" font-size="16" fill="#163749" font-weight="400">+1.37%</text>
+<text x="30" y="585" text-anchor="start" font-size="15" fill="#163749" font-weight="400">原始量指复用密度、速度和压力。倒数指共用 1/ρ。延迟指选定波区后再计算所需的物理通量。</text>
+<text x="30" y="608" text-anchor="start" font-size="14" fill="#536a76" font-weight="400">完整求解器使用无插桩计时，时间步和空间项使用独立 CUDA Event 批次。</text>
+</g></svg>

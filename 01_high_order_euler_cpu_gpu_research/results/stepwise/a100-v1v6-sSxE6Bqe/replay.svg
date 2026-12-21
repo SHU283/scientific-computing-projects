@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 765" width="1110" height="765" role="img" aria-label="A100 1024² 求解器实测耗时，圆点为正式样本，菱形为均值，短竖线为历史均值"><rect width="1110" height="765" fill="#fff"/><g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="30" y="39" fill="#183745" font-size="25" font-weight="700" text-anchor="start">1024² 完整求解器耗时  ·  同批复测</text>
+<text x="30" y="71" fill="#48616e" font-size="15" font-weight="400" text-anchor="start">A100-SXM4-40GB    /    FP64    /    111 步    /    预热 5 次，正式 10 次    /    单位 ms，越靠左越快</text>
+<text x="30" y="110" fill="#183745" font-size="16" font-weight="700" text-anchor="start">初版程序，固定 256 线程</text>
+<text x="976" y="110" fill="#183745" font-size="15" font-weight="700" text-anchor="end">复测均值</text>
+<text x="1081" y="110" fill="#183745" font-size="15" font-weight="700" text-anchor="end">历史均值</text>
+<line x1="270.0" y1="124" x2="270.0" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="270.0" y1="462" x2="270.0" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="270.0" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">260</text>
+<line x1="316.53846153846155" y1="124" x2="316.53846153846155" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="316.53846153846155" y1="462" x2="316.53846153846155" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="316.53846153846155" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">270</text>
+<line x1="363.0769230769231" y1="124" x2="363.0769230769231" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="363.0769230769231" y1="462" x2="363.0769230769231" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="363.0769230769231" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">280</text>
+<line x1="409.61538461538464" y1="124" x2="409.61538461538464" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="409.61538461538464" y1="462" x2="409.61538461538464" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="409.61538461538464" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">290</text>
+<line x1="456.1538461538462" y1="124" x2="456.1538461538462" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="456.1538461538462" y1="462" x2="456.1538461538462" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="456.1538461538462" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">300</text>
+<line x1="502.69230769230774" y1="124" x2="502.69230769230774" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="502.69230769230774" y1="462" x2="502.69230769230774" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="502.69230769230774" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">310</text>
+<line x1="549.2307692307693" y1="124" x2="549.2307692307693" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="549.2307692307693" y1="462" x2="549.2307692307693" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="549.2307692307693" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">320</text>
+<line x1="595.7692307692307" y1="124" x2="595.7692307692307" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="595.7692307692307" y1="462" x2="595.7692307692307" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="595.7692307692307" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">330</text>
+<line x1="642.3076923076924" y1="124" x2="642.3076923076924" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="642.3076923076924" y1="462" x2="642.3076923076924" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="642.3076923076924" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">340</text>
+<line x1="688.8461538461538" y1="124" x2="688.8461538461538" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="688.8461538461538" y1="462" x2="688.8461538461538" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="688.8461538461538" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">350</text>
+<line x1="735.3846153846155" y1="124" x2="735.3846153846155" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="735.3846153846155" y1="462" x2="735.3846153846155" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="735.3846153846155" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">360</text>
+<line x1="781.9230769230769" y1="124" x2="781.9230769230769" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="781.9230769230769" y1="462" x2="781.9230769230769" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="781.9230769230769" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">370</text>
+<line x1="828.4615384615385" y1="124" x2="828.4615384615385" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="828.4615384615385" y1="462" x2="828.4615384615385" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="828.4615384615385" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">380</text>
+<line x1="875.0" y1="124" x2="875.0" y2="407" stroke="#dde5e9" stroke-width="1"/>
+<line x1="875.0" y1="462" x2="875.0" y2="693" stroke="#dde5e9" stroke-width="1"/>
+<text x="875.0" y="110" fill="#526979" font-size="13" font-weight="400" text-anchor="middle">390</text>
+<text x="30" y="441" fill="#183745" font-size="16" font-weight="700" text-anchor="start">固定 V5 MAX，每块 512 线程、共 216 块</text>
+<text x="30" y="154" fill="#183745" font-size="15" font-weight="400" text-anchor="start">V1   CUB + CAS</text>
+<line x1="270" y1="149" x2="875" y2="149" stroke="#eef1f3" stroke-width="1"/>
+<line x1="295.8354853307693" y1="135" x2="295.8354853307693" y2="163" stroke="#34495e" stroke-width="2.7"/>
+<circle cx="327.90134815384624" cy="141" r="3.5" fill="#126b85" opacity=".47"><title>第 1 轮 272.442 ms</title></circle>
+<circle cx="337.42220988461537" cy="145" r="3.5" fill="#126b85" opacity=".47"><title>第 2 轮 274.487 ms</title></circle>
+<circle cx="331.1803318076923" cy="149" r="3.5" fill="#126b85" opacity=".47"><title>第 3 轮 273.146 ms</title></circle>
+<circle cx="326.6273065769233" cy="153" r="3.5" fill="#126b85" opacity=".47"><title>第 4 轮 272.168 ms</title></circle>
+<circle cx="320.9743960000002" cy="157" r="3.5" fill="#126b85" opacity=".47"><title>第 5 轮 270.953 ms</title></circle>
+<circle cx="359.9209685000001" cy="141" r="3.5" fill="#126b85" opacity=".47"><title>第 6 轮 279.322 ms</title></circle>
+<circle cx="329.0638137692307" cy="145" r="3.5" fill="#126b85" opacity=".47"><title>第 7 轮 272.691 ms</title></circle>
+<circle cx="340.4997285384616" cy="149" r="3.5" fill="#126b85" opacity=".47"><title>第 8 轮 275.149 ms</title></circle>
+<circle cx="329.01445507692307" cy="153" r="3.5" fill="#126b85" opacity=".47"><title>第 9 轮 272.681 ms</title></circle>
+<circle cx="337.52639088461524" cy="157" r="3.5" fill="#126b85" opacity=".47"><title>第 10 轮 274.510 ms</title></circle>
+<path d="M334.01309491923075 141l8 8 -8 8 -8 -8z" fill="#126b85" stroke="white" stroke-width="1.3"/>
+<text x="976" y="154" fill="#126b85" font-size="16" font-weight="700" text-anchor="end">273.755</text>
+<text x="1081" y="154" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">265.551</text>
+<text x="30" y="201" fill="#183745" font-size="15" font-weight="400" text-anchor="start">V2   Shuffle + CAS</text>
+<line x1="270" y1="196" x2="875" y2="196" stroke="#eef1f3" stroke-width="1"/>
+<line x1="296.228621776923" y1="182" x2="296.228621776923" y2="210" stroke="#34495e" stroke-width="2.7"/>
+<circle cx="345.2008298461539" cy="188" r="3.5" fill="#126b85" opacity=".47"><title>第 1 轮 276.159 ms</title></circle>
+<circle cx="344.58457219230763" cy="192" r="3.5" fill="#126b85" opacity=".47"><title>第 2 轮 276.026 ms</title></circle>
+<circle cx="346.7168109230771" cy="196" r="3.5" fill="#126b85" opacity=".47"><title>第 3 轮 276.485 ms</title></circle>
+<circle cx="324.4235894230769" cy="200" r="3.5" fill="#126b85" opacity=".47"><title>第 4 轮 271.694 ms</title></circle>
+<circle cx="321.79345896153836" cy="204" r="3.5" fill="#126b85" opacity=".47"><title>第 5 轮 271.129 ms</title></circle>
+<circle cx="340.9560474615385" cy="188" r="3.5" fill="#126b85" opacity=".47"><title>第 6 轮 275.247 ms</title></circle>
+<circle cx="311.1402838846153" cy="192" r="3.5" fill="#126b85" opacity=".47"><title>第 7 轮 268.840 ms</title></circle>
+<circle cx="328.78821765384595" cy="196" r="3.5" fill="#126b85" opacity=".47"><title>第 8 轮 272.632 ms</title></circle>
+<circle cx="383.66391892307695" cy="200" r="3.5" fill="#126b85" opacity=".47"><title>第 9 轮 284.424 ms</title></circle>
+<circle cx="335.52029465384635" cy="204" r="3.5" fill="#126b85" opacity=".47"><title>第 10 轮 274.079 ms</title></circle>
+<path d="M338.2788023923078 188l8 8 -8 8 -8 -8z" fill="#126b85" stroke="white" stroke-width="1.3"/>
+<text x="976" y="201" fill="#126b85" font-size="16" font-weight="700" text-anchor="end">274.671</text>
+<text x="1081" y="201" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">265.636</text>
+<text x="30" y="248" fill="#183745" font-size="15" font-weight="400" text-anchor="start">V3   Shuffle 两阶段</text>
+<line x1="270" y1="243" x2="875" y2="243" stroke="#eef1f3" stroke-width="1"/>
+<line x1="298.2472266153847" y1="229" x2="298.2472266153847" y2="257" stroke="#34495e" stroke-width="2.7"/>
+<circle cx="327.60881669230776" cy="235" r="3.5" fill="#126b85" opacity=".47"><title>第 1 轮 272.379 ms</title></circle>
+<circle cx="318.7823088076923" cy="239" r="3.5" fill="#126b85" opacity=".47"><title>第 2 轮 270.482 ms</title></circle>
+<circle cx="311.58484253846154" cy="243" r="3.5" fill="#126b85" opacity=".47"><title>第 3 轮 268.936 ms</title></circle>
+<circle cx="319.45841026923057" cy="247" r="3.5" fill="#126b85" opacity=".47"><title>第 4 轮 270.627 ms</title></circle>
+<circle cx="311.8514241538461" cy="251" r="3.5" fill="#126b85" opacity=".47"><title>第 5 轮 268.993 ms</title></circle>
+<circle cx="340.86763834615385" cy="235" r="3.5" fill="#126b85" opacity=".47"><title>第 6 轮 275.228 ms</title></circle>
+<circle cx="334.711563230769" cy="239" r="3.5" fill="#126b85" opacity=".47"><title>第 7 轮 273.905 ms</title></circle>
+<circle cx="366.4632290769232" cy="243" r="3.5" fill="#126b85" opacity=".47"><title>第 8 轮 280.728 ms</title></circle>
+<circle cx="348.8673671923077" cy="247" r="3.5" fill="#126b85" opacity=".47"><title>第 9 轮 276.947 ms</title></circle>
+<circle cx="357.71084299999984" cy="251" r="3.5" fill="#126b85" opacity=".47"><title>第 10 轮 278.847 ms</title></circle>
+<path d="M333.79064433076917 235l8 8 -8 8 -8 -8z" fill="#126b85" stroke="white" stroke-width="1.3"/>
+<text x="976" y="248" fill="#126b85" font-size="16" font-weight="700" text-anchor="end">273.707</text>
+<text x="1081" y="248" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">266.070</text>
+<text x="30" y="295" fill="#183745" font-size="15" font-weight="400" text-anchor="start">V4   跨步两阶段</text>
+<line x1="270" y1="290" x2="875" y2="290" stroke="#eef1f3" stroke-width="1"/>
+<line x1="296.9568277000002" y1="276" x2="296.9568277000002" y2="304" stroke="#34495e" stroke-width="2.7"/>
+<circle cx="313.99652611538465" cy="282" r="3.5" fill="#126b85" opacity=".47"><title>第 1 轮 269.454 ms</title></circle>
+<circle cx="330.32220911538457" cy="286" r="3.5" fill="#126b85" opacity=".47"><title>第 2 轮 272.962 ms</title></circle>
+<circle cx="330.9956997692308" cy="290" r="3.5" fill="#126b85" opacity=".47"><title>第 3 轮 273.107 ms</title></circle>
+<circle cx="320.71043915384615" cy="294" r="3.5" fill="#126b85" opacity=".47"><title>第 4 轮 270.896 ms</title></circle>
+<circle cx="332.3608915769233" cy="298" r="3.5" fill="#126b85" opacity=".47"><title>第 5 轮 273.400 ms</title></circle>
+<circle cx="334.6582208461539" cy="282" r="3.5" fill="#126b85" opacity=".47"><title>第 6 轮 273.894 ms</title></circle>
+<circle cx="353.79999269230757" cy="286" r="3.5" fill="#126b85" opacity=".47"><title>第 7 轮 278.007 ms</title></circle>
+<circle cx="337.44834123076936" cy="290" r="3.5" fill="#126b85" opacity=".47"><title>第 8 轮 274.493 ms</title></circle>
+<circle cx="327.35939380769224" cy="294" r="3.5" fill="#126b85" opacity=".47"><title>第 9 轮 272.325 ms</title></circle>
+<circle cx="325.4976366153847" cy="298" r="3.5" fill="#126b85" opacity=".47"><title>第 10 轮 271.925 ms</title></circle>
+<path d="M330.71493509230777 282l8 8 -8 8 -8 -8z" fill="#126b85" stroke="white" stroke-width="1.3"/>
+<text x="976" y="295" fill="#126b85" font-size="16" font-weight="700" text-anchor="end">273.046</text>
+<text x="1081" y="295" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">265.792</text>
+<text x="30" y="342" fill="#183745" font-size="15" font-weight="400" text-anchor="start">V5   跨步 + CAS</text>
+<line x1="270" y1="337" x2="875" y2="337" stroke="#eef1f3" stroke-width="1"/>
+<line x1="294.28880469230774" y1="323" x2="294.28880469230774" y2="351" stroke="#34495e" stroke-width="2.7"/>
+<circle cx="311.5704714615385" cy="329" r="3.5" fill="#126b85" opacity=".47"><title>第 1 轮 268.932 ms</title></circle>
+<circle cx="343.11805219230774" cy="333" r="3.5" fill="#126b85" opacity=".47"><title>第 2 轮 275.711 ms</title></circle>
+<circle cx="399.3185685000001" cy="337" r="3.5" fill="#126b85" opacity=".47"><title>第 3 轮 287.787 ms</title></circle>
+<circle cx="419.8358869615385" cy="341" r="3.5" fill="#126b85" opacity=".47"><title>第 4 轮 292.196 ms</title></circle>
+<circle cx="387.72411115384614" cy="345" r="3.5" fill="#126b85" opacity=".47"><title>第 5 轮 285.296 ms</title></circle>
+<circle cx="316.9362211153848" cy="329" r="3.5" fill="#126b85" opacity=".47"><title>第 6 轮 270.085 ms</title></circle>
+<circle cx="329.9075979615384" cy="333" r="3.5" fill="#126b85" opacity=".47"><title>第 7 轮 272.873 ms</title></circle>
+<circle cx="333.04740834615376" cy="337" r="3.5" fill="#126b85" opacity=".47"><title>第 8 轮 273.547 ms</title></circle>
+<circle cx="350.9995780000001" cy="341" r="3.5" fill="#126b85" opacity=".47"><title>第 9 轮 277.405 ms</title></circle>
+<circle cx="376.07120149999986" cy="345" r="3.5" fill="#126b85" opacity=".47"><title>第 10 轮 282.792 ms</title></circle>
+<path d="M356.85290971923087 329l8 8 -8 8 -8 -8z" fill="#126b85" stroke="white" stroke-width="1.3"/>
+<text x="976" y="342" fill="#126b85" font-size="16" font-weight="700" text-anchor="end">278.663</text>
+<text x="1081" y="342" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">265.219</text>
+<text x="30" y="389" fill="#183745" font-size="15" font-weight="400" text-anchor="start">V6   CUB 两阶段</text>
+<line x1="270" y1="384" x2="875" y2="384" stroke="#eef1f3" stroke-width="1"/>
+<line x1="298.5918858076923" y1="370" x2="298.5918858076923" y2="398" stroke="#34495e" stroke-width="2.7"/>
+<circle cx="310.43678057692307" cy="376" r="3.5" fill="#126b85" opacity=".47"><title>第 1 轮 268.689 ms</title></circle>
+<circle cx="313.406297423077" cy="380" r="3.5" fill="#126b85" opacity=".47"><title>第 2 轮 269.327 ms</title></circle>
+<circle cx="323.3171700769232" cy="384" r="3.5" fill="#126b85" opacity=".47"><title>第 3 轮 271.457 ms</title></circle>
+<circle cx="320.25149080769233" cy="388" r="3.5" fill="#126b85" opacity=".47"><title>第 4 轮 270.798 ms</title></circle>
+<circle cx="345.42065426923085" cy="392" r="3.5" fill="#126b85" opacity=".47"><title>第 5 轮 276.206 ms</title></circle>
+<circle cx="318.91632561538455" cy="376" r="3.5" fill="#126b85" opacity=".47"><title>第 6 轮 270.511 ms</title></circle>
+<circle cx="356.23383788461535" cy="380" r="3.5" fill="#126b85" opacity=".47"><title>第 7 轮 278.530 ms</title></circle>
+<circle cx="331.9267109999999" cy="384" r="3.5" fill="#126b85" opacity=".47"><title>第 8 轮 273.307 ms</title></circle>
+<circle cx="308.4594683846152" cy="388" r="3.5" fill="#126b85" opacity=".47"><title>第 9 轮 268.264 ms</title></circle>
+<circle cx="357.57692857692297" cy="392" r="3.5" fill="#126b85" opacity=".47"><title>第 10 轮 278.818 ms</title></circle>
+<path d="M328.59456646153853 376l8 8 -8 8 -8 -8z" fill="#126b85" stroke="white" stroke-width="1.3"/>
+<text x="976" y="389" fill="#126b85" font-size="16" font-weight="700" text-anchor="end">272.591</text>
+<text x="1081" y="389" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">266.144</text>
+<text x="30" y="490" fill="#183745" font-size="15" font-weight="400" text-anchor="start">昨天程序 · V5 MAX</text>
+<line x1="270" y1="485" x2="875" y2="485" stroke="#eef1f3" stroke-width="1"/>
+<line x1="296.3854768692308" y1="471" x2="296.3854768692308" y2="499" stroke="#34495e" stroke-width="2.7"/>
+<circle cx="313.90030784615396" cy="477" r="3.5" fill="#126b85" opacity=".47"><title>第 1 轮 269.433 ms</title></circle>
+<circle cx="309.1535941923076" cy="481" r="3.5" fill="#126b85" opacity=".47"><title>第 2 轮 268.413 ms</title></circle>
+<circle cx="309.69575796153856" cy="485" r="3.5" fill="#126b85" opacity=".47"><title>第 3 轮 268.530 ms</title></circle>
+<circle cx="358.27884492307703" cy="489" r="3.5" fill="#126b85" opacity=".47"><title>第 4 轮 278.969 ms</title></circle>
+<circle cx="306.07105869230776" cy="493" r="3.5" fill="#126b85" opacity=".47"><title>第 5 轮 267.751 ms</title></circle>
+<circle cx="325.6938799999998" cy="477" r="3.5" fill="#126b85" opacity=".47"><title>第 6 轮 271.967 ms</title></circle>
+<circle cx="358.48435876923054" cy="481" r="3.5" fill="#126b85" opacity=".47"><title>第 7 轮 279.013 ms</title></circle>
+<circle cx="358.15023588461537" cy="485" r="3.5" fill="#126b85" opacity=".47"><title>第 8 轮 278.941 ms</title></circle>
+<circle cx="332.3908669999999" cy="489" r="3.5" fill="#126b85" opacity=".47"><title>第 9 轮 273.406 ms</title></circle>
+<circle cx="326.86017107692317" cy="493" r="3.5" fill="#126b85" opacity=".47"><title>第 10 轮 272.218 ms</title></circle>
+<path d="M329.8679076346153 477l8 8 -8 8 -8 -8z" fill="#126b85" stroke="white" stroke-width="1.3"/>
+<text x="976" y="490" fill="#126b85" font-size="16" font-weight="700" text-anchor="end">272.864</text>
+<text x="1081" y="490" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">265.670</text>
+<text x="30" y="537" fill="#183745" font-size="15" font-weight="400" text-anchor="start">当前程序 · 旧专用路径</text>
+<line x1="270" y1="532" x2="875" y2="532" stroke="#eef1f3" stroke-width="1"/>
+<circle cx="356.9071470384615" cy="524" r="3.5" fill="#126b85" opacity=".47"><title>第 1 轮 278.674 ms</title></circle>
+<circle cx="355.0622972692308" cy="528" r="3.5" fill="#126b85" opacity=".47"><title>第 2 轮 278.278 ms</title></circle>
+<circle cx="331.8303856923077" cy="532" r="3.5" fill="#126b85" opacity=".47"><title>第 3 轮 273.286 ms</title></circle>
+<circle cx="352.6909253076924" cy="536" r="3.5" fill="#126b85" opacity=".47"><title>第 4 轮 277.768 ms</title></circle>
+<circle cx="342.80348011538473" cy="540" r="3.5" fill="#126b85" opacity=".47"><title>第 5 轮 275.644 ms</title></circle>
+<circle cx="345.165832923077" cy="524" r="3.5" fill="#126b85" opacity=".47"><title>第 6 轮 276.151 ms</title></circle>
+<circle cx="324.81239965384617" cy="528" r="3.5" fill="#126b85" opacity=".47"><title>第 7 轮 271.778 ms</title></circle>
+<circle cx="463.4941761923075" cy="532" r="3.5" fill="#126b85" opacity=".47"><title>第 8 轮 301.577 ms</title></circle>
+<circle cx="469.01323749999995" cy="536" r="3.5" fill="#126b85" opacity=".47"><title>第 9 轮 302.763 ms</title></circle>
+<circle cx="328.85454892307695" cy="540" r="3.5" fill="#126b85" opacity=".47"><title>第 10 轮 272.646 ms</title></circle>
+<path d="M367.0634430615386 524l8 8 -8 8 -8 -8z" fill="#126b85" stroke="white" stroke-width="1.3"/>
+<text x="976" y="537" fill="#126b85" font-size="16" font-weight="700" text-anchor="end">280.857</text>
+<text x="1081" y="537" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">—</text>
+<text x="30" y="584" fill="#183745" font-size="15" font-weight="400" text-anchor="start">当前程序 · 通用路径</text>
+<line x1="270" y1="579" x2="875" y2="579" stroke="#eef1f3" stroke-width="1"/>
+<circle cx="725.9632249615385" cy="571" r="3.5" fill="#a75011" opacity=".47"><title>第 1 轮 357.976 ms</title></circle>
+<circle cx="689.4921402692307" cy="575" r="3.5" fill="#a75011" opacity=".47"><title>第 2 轮 350.139 ms</title></circle>
+<circle cx="781.8517753461538" cy="579" r="3.5" fill="#a75011" opacity=".47"><title>第 3 轮 369.985 ms</title></circle>
+<circle cx="692.4993951538463" cy="583" r="3.5" fill="#a75011" opacity=".47"><title>第 4 轮 350.785 ms</title></circle>
+<circle cx="710.3956535" cy="587" r="3.5" fill="#a75011" opacity=".47"><title>第 5 轮 354.630 ms</title></circle>
+<circle cx="729.1577878461537" cy="571" r="3.5" fill="#a75011" opacity=".47"><title>第 6 轮 358.662 ms</title></circle>
+<circle cx="709.6000366153844" cy="575" r="3.5" fill="#a75011" opacity=".47"><title>第 7 轮 354.460 ms</title></circle>
+<circle cx="811.2412419615385" cy="579" r="3.5" fill="#a75011" opacity=".47"><title>第 8 轮 376.300 ms</title></circle>
+<circle cx="771.2351143461536" cy="583" r="3.5" fill="#a75011" opacity=".47"><title>第 9 轮 367.703 ms</title></circle>
+<circle cx="762.6543062692308" cy="587" r="3.5" fill="#a75011" opacity=".47"><title>第 10 轮 365.860 ms</title></circle>
+<path d="M738.4090676269232 571l8 8 -8 8 -8 -8z" fill="#a75011" stroke="white" stroke-width="1.3"/>
+<text x="976" y="584" fill="#a75011" font-size="16" font-weight="700" text-anchor="end">360.650</text>
+<text x="1081" y="584" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">—</text>
+<text x="30" y="631" fill="#183745" font-size="15" font-weight="400" text-anchor="start">通用路径 + WENO 倒数</text>
+<line x1="270" y1="626" x2="875" y2="626" stroke="#eef1f3" stroke-width="1"/>
+<circle cx="618.7055067692306" cy="618" r="3.5" fill="#087963" opacity=".47"><title>第 1 轮 334.928 ms</title></circle>
+<circle cx="567.6353253076924" cy="622" r="3.5" fill="#087963" opacity=".47"><title>第 2 轮 323.955 ms</title></circle>
+<circle cx="646.9898012692308" cy="626" r="3.5" fill="#087963" opacity=".47"><title>第 3 轮 341.006 ms</title></circle>
+<circle cx="585.850144076923" cy="630" r="3.5" fill="#087963" opacity=".47"><title>第 4 轮 327.869 ms</title></circle>
+<circle cx="583.877872" cy="634" r="3.5" fill="#087963" opacity=".47"><title>第 5 轮 327.445 ms</title></circle>
+<circle cx="622.240712576923" cy="618" r="3.5" fill="#087963" opacity=".47"><title>第 6 轮 335.688 ms</title></circle>
+<circle cx="615.9728101923077" cy="622" r="3.5" fill="#087963" opacity=".47"><title>第 7 轮 334.341 ms</title></circle>
+<circle cx="641.123763153846" cy="626" r="3.5" fill="#087963" opacity=".47"><title>第 8 轮 339.746 ms</title></circle>
+<circle cx="652.2554699615384" cy="630" r="3.5" fill="#087963" opacity=".47"><title>第 9 轮 342.138 ms</title></circle>
+<circle cx="566.9672703461538" cy="634" r="3.5" fill="#087963" opacity=".47"><title>第 10 轮 323.811 ms</title></circle>
+<path d="M610.1618675653847 618l8 8 -8 8 -8 -8z" fill="#087963" stroke="white" stroke-width="1.3"/>
+<text x="976" y="631" fill="#087963" font-size="16" font-weight="700" text-anchor="end">333.093</text>
+<text x="1081" y="631" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">—</text>
+<text x="30" y="678" fill="#183745" font-size="15" font-weight="400" text-anchor="start">再加 HLLC 密度倒数</text>
+<line x1="270" y1="673" x2="875" y2="673" stroke="#eef1f3" stroke-width="1"/>
+<circle cx="586.7016257307691" cy="665" r="3.5" fill="#087963" opacity=".47"><title>第 1 轮 328.052 ms</title></circle>
+<circle cx="629.7851882307692" cy="669" r="3.5" fill="#087963" opacity=".47"><title>第 2 轮 337.309 ms</title></circle>
+<circle cx="579.262382846154" cy="673" r="3.5" fill="#087963" opacity=".47"><title>第 3 轮 326.453 ms</title></circle>
+<circle cx="538.9507302307693" cy="677" r="3.5" fill="#087963" opacity=".47"><title>第 4 轮 317.791 ms</title></circle>
+<circle cx="540.9256503461537" cy="681" r="3.5" fill="#087963" opacity=".47"><title>第 5 轮 318.215 ms</title></circle>
+<circle cx="594.5740300000002" cy="665" r="3.5" fill="#087963" opacity=".47"><title>第 6 轮 329.743 ms</title></circle>
+<circle cx="539.0171080384616" cy="669" r="3.5" fill="#087963" opacity=".47"><title>第 7 轮 317.805 ms</title></circle>
+<circle cx="577.7790857307691" cy="673" r="3.5" fill="#087963" opacity=".47"><title>第 8 轮 326.134 ms</title></circle>
+<circle cx="568.2075715384615" cy="677" r="3.5" fill="#087963" opacity=".47"><title>第 9 轮 324.078 ms</title></circle>
+<circle cx="612.747294576923" cy="681" r="3.5" fill="#087963" opacity=".47"><title>第 10 轮 333.648 ms</title></circle>
+<path d="M576.7950667269231 665l8 8 -8 8 -8 -8z" fill="#087963" stroke="white" stroke-width="1.3"/>
+<text x="976" y="678" fill="#087963" font-size="16" font-weight="700" text-anchor="end">325.923</text>
+<text x="1081" y="678" fill="#47596a" font-size="15" font-weight="400" text-anchor="end">—</text>
+<line x1="30" y1="706" x2="1081" y2="706" stroke="#dde5e9" stroke-width="1"/>
+<text x="30" y="736" fill="#415c6b" font-size="15" font-weight="400" text-anchor="start">圆点为本次 10 个样本，菱形为均值。短竖线为昨天 5 个样本的均值。下半图依次切换程序、计算路径和两项算术开关。</text>
+</g></svg>

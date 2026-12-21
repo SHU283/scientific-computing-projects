@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="498" viewBox="0 0 980 498" role="img" aria-labelledby="title description">
+<title id="title">开启 A02 后的耗时降幅</title>
+<desc id="description">三种网格下分别固定 A01 关闭和开启，比较完整求解器和空间算子的耗时降幅。负值表示变慢。</desc>
+<rect width="980" height="498" fill="#fff"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#172f45">
+<text x="28" y="36" font-size="23" font-weight="700" fill="#172f45" text-anchor="start">开启 A02 后的耗时降幅</text>
+<text x="28" y="63" font-size="15" font-weight="400" fill="#53697a" text-anchor="start">固定 A01，比较五次计时的中位数。向右表示耗时减少。</text>
+<rect x="690" y="29" width="20" height="11" rx="2" fill="#2256a2"/>
+<text x="717" y="40" font-size="15" font-weight="400" fill="#172f45" text-anchor="start">完整求解器</text>
+<rect x="837" y="29" width="20" height="11" rx="2" fill="#00816c"/>
+<text x="864" y="40" font-size="15" font-weight="400" fill="#172f45" text-anchor="start">空间算子</text>
+<line x1="288" x2="288" y1="96" y2="453" stroke="#e1e8ee"/>
+<text x="288" y="89" font-size="13" font-weight="400" fill="#53697a" text-anchor="middle">-4%</text>
+<line x1="360" x2="360" y1="96" y2="453" stroke="#e1e8ee"/>
+<text x="360" y="89" font-size="13" font-weight="400" fill="#53697a" text-anchor="middle">-2%</text>
+<line x1="432" x2="432" y1="96" y2="453" stroke="#8495a6"/>
+<text x="432" y="89" font-size="13" font-weight="400" fill="#53697a" text-anchor="middle">0%</text>
+<line x1="504" x2="504" y1="96" y2="453" stroke="#e1e8ee"/>
+<text x="504" y="89" font-size="13" font-weight="400" fill="#53697a" text-anchor="middle">2%</text>
+<line x1="576" x2="576" y1="96" y2="453" stroke="#e1e8ee"/>
+<text x="576" y="89" font-size="13" font-weight="400" fill="#53697a" text-anchor="middle">4%</text>
+<line x1="648" x2="648" y1="96" y2="453" stroke="#e1e8ee"/>
+<text x="648" y="89" font-size="13" font-weight="400" fill="#53697a" text-anchor="middle">6%</text>
+<line x1="720" x2="720" y1="96" y2="453" stroke="#e1e8ee"/>
+<text x="720" y="89" font-size="13" font-weight="400" fill="#53697a" text-anchor="middle">8%</text>
+<line x1="792" x2="792" y1="96" y2="453" stroke="#e1e8ee"/>
+<text x="792" y="89" font-size="13" font-weight="400" fill="#53697a" text-anchor="middle">10%</text>
+<line x1="864" x2="864" y1="96" y2="453" stroke="#e1e8ee"/>
+<text x="864" y="89" font-size="13" font-weight="400" fill="#53697a" text-anchor="middle">12%</text>
+<text x="28" y="158" font-size="19" font-weight="650" fill="#172f45" text-anchor="start">256²</text>
+<text x="112" y="131" font-size="15" font-weight="600" fill="#172f45" text-anchor="start">W0 → W2</text>
+<rect x="286.4" y="111" width="145.6" height="13" rx="2" fill="#2256a2"/>
+<text x="279.4219147983174" y="123" font-size="14" font-weight="600" fill="#2256a2" text-anchor="end">-4.04%</text>
+<rect x="432.0" y="131" width="265.9" height="13" rx="2" fill="#00816c"/>
+<text x="704.8892279682927" y="143" font-size="14" font-weight="600" fill="#00816c" text-anchor="start">7.39%</text>
+<text x="112" y="185" font-size="15" font-weight="600" fill="#172f45" text-anchor="start">W1 → W3</text>
+<rect x="432.0" y="165" width="96.1" height="13" rx="2" fill="#2256a2"/>
+<text x="535.0887330887805" y="177" font-size="14" font-weight="600" fill="#2256a2" text-anchor="start">2.67%</text>
+<rect x="432.0" y="185" width="268.7" height="13" rx="2" fill="#00816c"/>
+<text x="707.6507095808222" y="197" font-size="14" font-weight="600" fill="#00816c" text-anchor="start">7.46%</text>
+<path d="M28 216H944" stroke="#ccd7df"/>
+<text x="28" y="280" font-size="19" font-weight="650" fill="#172f45" text-anchor="start">600²</text>
+<text x="112" y="253" font-size="15" font-weight="600" fill="#172f45" text-anchor="start">W0 → W2</text>
+<rect x="432.0" y="233" width="224.5" height="13" rx="2" fill="#2256a2"/>
+<text x="663.483154396981" y="245" font-size="14" font-weight="600" fill="#2256a2" text-anchor="start">6.24%</text>
+<rect x="432.0" y="253" width="318.3" height="13" rx="2" fill="#00816c"/>
+<text x="757.2500791548446" y="265" font-size="14" font-weight="600" fill="#00816c" text-anchor="start">8.84%</text>
+<text x="112" y="307" font-size="15" font-weight="600" fill="#172f45" text-anchor="start">W1 → W3</text>
+<rect x="432.0" y="287" width="418.5" height="13" rx="2" fill="#2256a2"/>
+<text x="857.4565467927727" y="299" font-size="14" font-weight="600" fill="#2256a2" text-anchor="start">11.62%</text>
+<rect x="432.0" y="307" width="340.3" height="13" rx="2" fill="#00816c"/>
+<text x="779.2688011647072" y="319" font-size="14" font-weight="600" fill="#00816c" text-anchor="start">9.45%</text>
+<path d="M28 338H944" stroke="#ccd7df"/>
+<text x="28" y="402" font-size="19" font-weight="650" fill="#172f45" text-anchor="start">1024²</text>
+<text x="112" y="375" font-size="15" font-weight="600" fill="#172f45" text-anchor="start">W0 → W2</text>
+<rect x="432.0" y="355" width="309.6" height="13" rx="2" fill="#2256a2"/>
+<text x="748.588369187994" y="367" font-size="14" font-weight="600" fill="#2256a2" text-anchor="start">8.60%</text>
+<rect x="432.0" y="375" width="340.1" height="13" rx="2" fill="#00816c"/>
+<text x="779.06620668844" y="387" font-size="14" font-weight="600" fill="#00816c" text-anchor="start">9.45%</text>
+<text x="112" y="429" font-size="15" font-weight="600" fill="#172f45" text-anchor="start">W1 → W3</text>
+<rect x="432.0" y="409" width="272.1" height="13" rx="2" fill="#2256a2"/>
+<text x="711.0691505484915" y="421" font-size="14" font-weight="600" fill="#2256a2" text-anchor="start">7.56%</text>
+<rect x="432.0" y="429" width="364.3" height="13" rx="2" fill="#00816c"/>
+<text x="803.2760150787966" y="441" font-size="14" font-weight="600" fill="#00816c" text-anchor="start">10.12%</text>
+<text x="28" y="482" font-size="14" font-weight="400" fill="#53697a" text-anchor="start">W0 → W2 固定 A01 关闭，W1 → W3 固定 A01 开启。空间算子用独立 CUDA Event 采集。</text>
+</g></svg>

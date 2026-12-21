@@ -1,0 +1,792 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 独立单文件。使用 XeLaTeX 编译两次以更新目录和交叉引用。
+% 图形均由 TikZ 绘制，不需要外部图片、源码文件、字体上传或 shell-escape。
+\documentclass[UTF8,a4paper,11pt,fontset=fandol,scheme=chinese]{ctexart}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem,fancyhdr,caption,listings}
+\usepackage{hyperref}
+\definecolor{Ink}{HTML}{17344C}
+\definecolor{Teal}{HTML}{006E71}
+\definecolor{Muted}{HTML}{50687A}
+\definecolor{Sky}{HTML}{E9F1F8}
+\definecolor{Mint}{HTML}{DEEFEC}
+\definecolor{Paper}{HTML}{F3F6F8}
+\definecolor{Ochre}{HTML}{A74E1D}
+\definecolor{Sand}{HTML}{FCEAD6}
+\definecolor{Rule}{HTML}{AFC3CE}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=Teal,urlcolor=Teal,
+  pdftitle={二维 WENO-3 CUDA 实现报告},pdfsubject={从高斯初值、有限体积空间离散到 GPU 性能分析},
+  pdfauthor={Report 2},bookmarksnumbered=true}
+\ctexset{
+ section={name={,},number=\arabic{section},format=\Large\bfseries\color{Ink}\raggedright,
+          beforeskip=19pt,afterskip=8pt,aftername=\quad},
+ subsection={format=\large\bfseries\color{Teal}\raggedright,beforeskip=14pt,afterskip=5pt},
+ contentsname={阅读索引}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{Muted}REPORT 2\quad / \quad CUDA}
+\fancyhead[R]{\small\color{Muted}二维 WENO-3 实现报告}
+\fancyfoot[L]{\footnotesize\color{Muted}有限体积法与 GPU 并行计算}
+\fancyfoot[R]{\small\bfseries\color{Teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.43em plus .1em minus .08em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.34}
+\setlist{leftmargin=1.8em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\id}[1]{{\small\ttfamily\color{Ink}\detokenize{#1}}}
+\newcommand{\src}[1]{\par\nobreak{\footnotesize\color{Muted}\textbf{源码}\quad #1\par}\nobreak}
+\newcommand{\focus}[1]{\textcolor{Teal}{\textbf{#1}}}
+\newcommand{\state}{\bm{U}}
+\newcommand{\Fx}{\bm{F}}
+\newcommand{\Gy}{\bm{G}}
+\newcommand{\rhsop}{\mathcal{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\jump}[2]{\hyperref[#1]{#2}\hfill{\color{Muted}\pageref*{#1}}}
+\newcommand{\figstart}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering}
+\newcommand{\figend}[1]{\captionof{figure}{#1}\end{minipage}\par\medskip}
+\lstset{basicstyle=\ttfamily\footnotesize\color{Ink},backgroundcolor=\color{Paper},
+  keywordstyle=\bfseries\color{Teal},commentstyle=\color{Muted},stringstyle=\color{Ochre},
+  keepspaces=true,showstringspaces=false,columns=fullflexible,breaklines=true,
+  frame=leftline,rulecolor=\color{Teal},framesep=5pt,xleftmargin=7pt,xrightmargin=3pt,
+  aboveskip=8pt,belowskip=8pt,tabsize=2}
+\tikzset{
+ flow/.style={-{Stealth[length=2mm]},line width=.8pt,draw=Teal},
+ host/.style={rounded corners=2pt,fill=Sky,text=Ink,minimum height=9mm,
+              text width=48mm,align=center,font=\small,inner sep=3pt},
+ gpu/.style={host,fill=Mint},
+ tinylabel/.style={fill=white,text=Muted,font=\footnotesize,inner sep=2pt},
+ chip/.style={rounded corners=2pt,fill=Sky,text=Ink,minimum height=10mm,
+              align=center,font=\small,inner sep=3pt}}
+\begin{document}
+\thispagestyle{empty}
+{\color{Teal}\sffamily\bfseries REPORT 2 \quad / \quad CUDA IMPLEMENTATION \hfill 2026.12.07\par}
+\vspace{5mm}
+{\fontsize{25}{32}\selectfont\bfseries\color{Ink}二维 WENO-3 CUDA 实现报告\par}
+{\large\color{Muted}从初始场到最后一个时间步，跟踪一个网格单元的计算与数据流\par}
+\vspace{3mm}
+选取 $600\times600$ 周期高斯平流中的单元 $(31,20)$。它的右邻居归另一个线程块负责。
+沿着这对单元可以看清三件事：谁把数据搬上 SM，谁计算公共面，以及下一阶段怎样读到更新后的场。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\bfseries,text=Ink] at (0,.82) {CPU 主机端};
+\node[font=\bfseries,text=Teal] at (8.5,.82) {GPU 设备端};
+\node[host] (init) at (0,0) {建立网格，生成守恒量};
+\node[gpu] (alloc) at (8.5,0) {分配数组，接收初始场};
+\node[gpu] (cfl) at (8.5,-1.65) {读取当前场，归约两方向波速};
+\node[host] (dt) at (0,-1.65) {计算本步 $\Delta t$，截到终止时刻};
+\node[host] (submit) at (0,-3.3) {提交三个 RK 子阶段};
+\node[gpu] (rk) at (8.5,-3.3) {重构、求通量差、更新阶段场};
+\node[host] (swap) at (0,-4.95) {交换指针，更新时间和步数};
+\node[gpu] (next) at (8.5,-4.95) {新场已写入设备数组};
+\node[host] (done) at (0,-6.6) {计算误差，按需输出结果};
+\node[gpu] (ret) at (8.5,-6.6) {读出最终场，释放设备缓冲区};
+\draw[flow] (init) -- node[tinylabel]{11.52 MB} (alloc);
+\draw[flow] (alloc) -- (cfl);
+\draw[flow] (cfl) -- node[tinylabel]{每步 16 B} (dt);
+\draw[flow] (dt) -- (submit);
+\draw[flow] (submit) -- node[tinylabel]{传入 $\Delta t$} (rk);
+\draw[flow] (rk) -- (next);
+\draw[flow] (next) -- node[tinylabel]{等待完成} (swap);
+\draw[flow] (swap.south) -- ++(0,-.82) -| node[pos=.21,tinylabel]{终止} (ret.north);
+\draw[flow] (ret) -- node[tinylabel]{11.52 MB} (done);
+\draw[flow,draw=Ochre] (swap.west) -- ++(-.56,0) |- (0,-.83) -- (7.35,-.83) -- (7.35,-1.17);
+\node[tinylabel,text=Ochre] at (3.3,-.83) {继续下一步};
+\end{tikzpicture}
+\end{center}
+{\footnotesize\color{Muted}图中只标出求解器显式拷贝的有效载荷。设备探测、内核参数和 GPU 内部读写另计。所有下标从 0 开始。\par}
+\vspace{3mm}
+{\large\bfseries\color{Ink}阅读索引\par}
+{\small
+\begin{tabularx}{\linewidth}{@{}Y@{\hspace{9mm}}Y@{}}
+\toprule
+\jump{sec:route}{01\quad 运行路径和主循环} & \jump{sec:rhs}{07\quad 面表与空间变化率}\\
+\jump{sec:initial}{02\quad 初值与设备分配} & \jump{sec:rk}{08\quad RK3、内存层级与融合}\\
+\jump{sec:cfl}{03\quad CFL 归约和步长} & \jump{sec:graph}{09\quad 提交、图重放与回传}\\
+\jump{sec:block}{04\quad 网格、线程和 SM} & \jump{sec:perf}{10\quad 历史测量与优化方向}\\
+\jump{sec:tile}{05\quad 邻域和共享内存} & \jump{sec:run}{11\quad 复测命令与源码索引}\\
+\jump{sec:face}{06\quad WENO 重构与 HLLC} & \\
+\bottomrule
+\end{tabularx}}
+\clearpage
+
+\section{确定运行路径，读懂一次求解}\label{sec:route}
+\src{\id{src/main.cpp} 的 \id{run_single_case}，\id{src/backends/weno3/solver.cu} 的 \id{cuda_run_weno3_2d}。}
+本文只讨论一张可见 GPU 上的二维有限体积 WENO-3。选用二维周期高斯平流，网格 $600\times600$，区域 $[0,1]^2$，比热比 $\gamma=1.4$，CFL 数为 $0.4$，终止时刻为 $0.0125$。后文用 \id{weno3/} 和 \id{common/} 指代 \id{src/backends/} 下的两个子目录。
+
+\subsection{先区分默认路径和历史实验路径}
+求解器在进入循环前读取环境变量，选好空间计算和三个融合阶段对应的函数指针。下表的“默认”指已经指定 CUDA 与 WENO-3 后，未设置四个优化开关时的行为。为了看清共享内存如何工作，本文沿着“示例”列讲解。
+
+\begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+\toprule
+环境变量 & 默认 & 示例 & 改变哪一段工作\\
+\midrule
+\id{FP_WENO3_TILE} & \id{off} & \id{faces} & 从直接采样切到共享状态和面通量。\\
+\id{FP_WENO_FUSE_RK} & 0 & 0 & 设为 1 时，每阶段把空间计算和更新合并。\\
+\id{FP_WENO3_LAUNCH} & \id{baseline} & \id{stream} & 选择主机等待位置，或改用 \id{graph} 重放。\\
+\id{FP_CUDA_BLOCK_CFL} & 0 & 0 & 设为 1 时，先在每个块内求两个最大值。\\
+\bottomrule
+\end{tabularx}
+
+\subsection{沿着主循环数清楚 kernel}
+把一次完整的物理时间推进称为“一步”，把其中一次空间计算及相应的状态更新称为“一个 RK 阶段”。示例路径每步执行一次 CFL kernel、三次空间 kernel 和三次更新 kernel。下面的伪代码保留了实际数组之间的依赖，省略了错误检查和计时。
+
+\begin{lstlisting}[language=C++]
+allocate_buffers_once();
+upload(d_field, initial_state);
+while (time < final_time && step < max_steps) {
+    reset_and_reduce(d_field, d_max_x, d_max_y);
+    dt = host_step_size(copy_x(), copy_y(), final_time - time);
+
+    rhs(d_field,  d_rhs1);  euler(d_field, d_rhs1, d_stage1, dt);
+    rhs(d_stage1, d_rhs2);  middle(d_field, d_stage1, d_rhs2, d_stage2, dt);
+    rhs(d_stage2, d_rhs3);  finish(d_field, d_stage2, d_rhs3, d_next, dt);
+
+    wait_for_stream();
+    swap(d_field, d_next);
+    time += dt;
+    ++step;
+}
+download(result, d_field);
+release_buffers();
+\end{lstlisting}
+
+\focus{读代码时抓住两个问题。} 当前 kernel 从哪个数组取邻居？计算后的结果是立即由本线程使用，还是要交给下一次启动？前者决定读哪一版数据，后者决定中间量需要活多久。重构、HLLC 和面通量差都是设备函数，调用这些函数不会分别产生一次新的 kernel 启动。
+
+\section{从 CPU 初值到设备常驻数组}\label{sec:initial}
+\src{\id{src/backends/cuda_backend.cu}，\id{src/problems/gaussian_advection_2d.cpp}，\id{include/euler2d.h}，\id{src/core/euler2d.cpp}。}
+\subsection{设备检查和高斯初值}
+\id{cuda_backend_probe()} 选择可见设备 0，分配一个整型标志，用一个块、一个线程运行 \id{fp_cuda_smoke_kernel}，同步并读回标志。性能工具里出现的这次小拷贝属于启动检查。之后 \id{make_grid_2d} 建立网格，CPU 在 \id{Field2D::cells} 中为 $N=N_xN_y$ 个单元分配连续空间。
+
+初值函数按行遍历网格。高斯中心为 $(0.31,0.43)$，标准差为 $0.08$。用 $A_i^x,A_j^y$ 表示两个方向的周期高斯单元平均。以 $x$ 为例，代码用误差函数计算以下积分，保留周期镜像 $m=-2,\ldots,2$：
+\[
+ A_i^x=\frac{1}{\Delta x}\sum_{m=-2}^{2}
+ \int_{x_{i-1/2}}^{x_{i+1/2}}
+ \exp\!\left[-\frac{(x-0.31-m)^2}{2(0.08)^2}\right]\dd x .
+\]
+$y$ 方向换用中心 $0.43$。每格先求原始变量，再将它们写成守恒变量：
+\begin{align*}
+ (\rho,u,v,p)&=(1+0.2 A_i^x A_j^y,\;0.73,\;0.37,\;1),\\
+ \state&=(\rho,\rho u,\rho v,E)^{\mathsf T},&
+ E&=\frac{p}{\gamma-1}+\frac{\rho}{2}(u^2+v^2).
+\end{align*}
+这里的 $E$ 是单位体积的总能量。若想验证初始化，远离高斯中心且 $\rho$ 近似为 1 时，应得到 $\state\approx(1,0.73,0.37,2.8349)^{\mathsf T}$。用它代回压力公式应得到约 1。
+
+\subsection{二维坐标怎样落到一维地址}
+每个 \id{Conservative2D} 顺序存放 \id{rho}、\id{mom_x}、\id{mom_y} 和 \id{energy} 四个双精度数，属于结构体数组布局（AoS）。一格占 32 字节，$x$ 方向连续。CPU 的下标运算符与 CUDA 端采用同一映射：
+\[
+ k=jN_x+i,\qquad k(31,20)=12\,031,\qquad
+ \text{首字节偏移}=32k=384\,992.
+\]
+右邻居是第 $12\,032$ 个下标，上邻居是 $12\,631$。同一线程向上找邻居要跨过一整行，但一组相邻线程同时读各自上方的邻居时，目标单元依然沿行排列。判断访存合并要看同一条指令下各线程的地址分布，还要考虑每条加载指令具体读了哪些分量。
+
+\subsection{一次分配和一次整场上传}
+\src{\id{weno3/solver.cu} 中的 \id{cell_bytes}、\id{release_buffers} 和第一处 \id{cudaMemcpy}。}
+单场容量 $B=360\,000\times32=11\,520\,000$ 字节，即 $11.52$ MB。本文按 $10^6$ 字节计 1 MB。先用 \id{cudaMalloc} 预留空间，再从主机的连续数组复制初值：
+\begin{lstlisting}[language=C++]
+cudaMemcpy(d_field, initial_state.cells.data(), cell_bytes,
+           cudaMemcpyHostToDevice);
+\end{lstlisting}
+\begin{tabularx}{\linewidth}{@{}l Y r r@{}}
+\toprule
+设备数组 & 生命周期与用途 & 分开更新 & 融合更新\\
+\midrule
+\id{d_field}、\id{d_next} & 本步初值与最终输出，步末互换角色。 & $2B$ & $2B$\\
+\id{d_stage1}、\id{d_stage2} & 第一次、第二次更新生成的场。 & $2B$ & $2B$\\
+\id{d_rhs1} 至 \id{d_rhs3} & 各阶段的空间变化率。 & $3B$ & 0\\
+\id{d_max_x}、\id{d_max_y} & 每步清零并重新归约的双精度标量。 & 16 字节 & 16 字节\\
+\midrule
+仅场数组合计 & 不含运行时、图对象与两个标量。 & 80.64 MB & 46.08 MB\\
+\bottomrule
+\end{tabularx}
+
+\focus{常驻 GPU 的含义。} 循环期间复用这些设备分配，CPU 不需要反复传输全场。某块数据是否仍在片上缓存，取决于硬件和访问顺序。设备分配的寿命可以横跨整次求解，共享内存的寿命只覆盖当前线程块。
+
+\section{每步开始，先求两个最大波速}\label{sec:cfl}
+\src{\id{common/weno_cfl.cu}，\id{common/cfl_reduction.cuh}，\id{weno3/solver.cu} 的 \id{spectral_sum}。}
+\subsection{每个线程先处理一个单元}
+主机提交两次 \id{cudaMemset} 清零两个最大值。CFL kernel 用一维索引 $k=256b+t$，其中 $b$ 是块号，$t$ 是块内线程号。单元 $(31,20)$ 落到块 46 的线程 255。全场需要 $\lceil360\,000/256\rceil=1\,407$ 块，最后一块的线程 0 至 63 有效。
+
+给定 $\state=(\rho,m_x,m_y,E)^{\mathsf T}$，令 $\epsilon_p=10^{-12}$。设备函数计算
+\begin{align*}
+ \rho_c&=\max(\rho,\epsilon_p),\qquad u=m_x/\rho_c,\qquad v=m_y/\rho_c,\\
+ p_c&=\max\!\left((\gamma-1)\left[E-\tfrac12\rho_c(u^2+v^2)\right],\epsilon_p\right),\\
+ c&=\sqrt{\gamma p_c/\rho_c},\qquad
+ s_x=|u|+c,\qquad s_y=|v|+c.
+\end{align*}
+需要的全场结果是 $M_x=\max_k s_{x,k}$ 和 $M_y=\max_k s_{y,k}$。例如三个线程给出 $(2.1,1.5)$、$(1.9,2.4)$ 和 $(2.3,1.8)$，归约结果是 $(2.3,2.4)$。两个方向可以由不同位置贡献。
+
+\subsection{同一对数值怎样跨块合并}
+\textbf{默认路径。} \id{fp_cuda_max_signal_speed_2d_kernel} 中每个有效线程分别对两个全局地址调用最大值辅助函数。先读取已有值，只有候选更大时才尝试 \id{atomicCAS}。它把双精度数的位模式作为整数进行比较与交换。如果别的线程已经改了值，返回的旧值会用于下一轮比较。因此每格两次候选比较并不等价于每格恰好两条成功的原子写。
+
+\textbf{块内归约路径。} \id{fp_cuda_block_signal_speed_2d_kernel} 让每个线程形成一对 \id{double2} 候选值，CUB 的 \id{BlockReduce} 使用共享临时区，逐分量取最大。尾部无效线程贡献 $(0,0)$ 并参加归约。每块仅线程 0 向全局地址提交两份候选。可以把候选提交数从 $720\,000$ 降到 $2\,814$，代价是新增块内归约工作。实际发生的原子重试次数仍需测量。
+
+\subsection{CPU 为什么每一步都要等这 16 字节}
+两次同步式设备到主机拷贝各取一个 8 字节结果。CPU 必须等到它们可用，才能计算
+\begin{equation}\label{eq:dt}
+ \Delta t=\min\!\left\{
+ \frac{\mathrm{CFL}}{\max(M_x,\epsilon_p)/\Delta x+\max(M_y,\epsilon_p)/\Delta y},
+ \ t_{\mathrm{end}}-t\right\}.
+\end{equation}
+在初值的背景区域，$c\approx\sqrt{1.4}$。代入 $\Delta x=\Delta y=1/600$ 可估算首步 $\Delta t\approx1.9232\times10^{-4}$。这解释了为什么终止时刻 $0.0125$ 大约需要 65 步。实际每一步重新归约，最后一步按剩余时间截短。
+
+三个 RK 阶段共用这个 $\Delta t$。主机通过 kernel 参数或图节点参数交给 GPU。优化短拷贝前要把等待归约完成的时间和传输有效载荷的时间区分开。
+
+\section{从一次空间启动追到 SM 上的线程}\label{sec:block}
+\src{\id{weno3/solver.cu} 的 \id{block2d} 和 \id{grid2d}，\id{weno3/split.cuh} 的二维入口。}
+\subsection{一格对应一个输出线程}
+空间计算要访问上下左右的邻居。代码把线程块组织成 $16\times16$，令线程的块坐标为 $(b_x,b_y)$，块内坐标为 $(t_x,t_y)$。于是
+\[
+ i=16b_x+t_x,\qquad j=16b_y+t_y,\qquad \ell=16t_y+t_x .
+\]
+对 $(31,20)$，块坐标是 $(1,1)$，块内坐标是 $(15,4)$，块内线性编号 $\ell=79$。一个 warp 有 32 个线程，线程 79 属于编号 2 的 warp，warp 内编号为 15。注意 \id{tiling.cuh} 的变量 \id{lane} 表示这里的 $\ell$，范围为 0 到 255。
+
+\figstart
+\begin{tikzpicture}[x=.69cm,y=.69cm,font=\footnotesize]
+\fill[Sky] (0,0) rectangle (8,4);
+\fill[Mint] (8,0) rectangle (16,4);
+\fill[Sand] (7,1) rectangle (9,2);
+\draw[step=1,Rule,thin] (0,0) grid (16,4);
+\draw[Ink,line width=1pt] (8,0)--(8,4);
+\foreach \i in {0,...,15}{
+ \pgfmathtruncatemacro{\colno}{24+\i}
+ \node at (\i+.5,-.4) {\colno};}
+\foreach \j in {0,1,2,3}{
+ \pgfmathtruncatemacro{\rowno}{19+\j}
+ \node at (-.5,\j+.5) {\rowno};}
+\node[font=\small\bfseries,text=Ink] at (4,4.55) {块 A 的右半部分};
+\node[font=\small\bfseries,text=Teal] at (12,4.55) {块 B 的左半部分};
+\node[text=Ochre,font=\bfseries] at (7.5,1.5) {79};
+\node[text=Ochre,font=\bfseries] at (8.5,1.5) {64};
+\node[text=Muted] at (8,-1.05) {列号 $i$};
+\node[text=Muted] at (-.5,4.45) {$j$};
+\end{tikzpicture}
+\figend{网格局部放大。格内数字是各自块内的输出线程编号。竖线是两个块的分界。}
+
+右邻居 $(32,20)$ 属于块 $(2,1)$ 的线程 $(0,4)$。两个线程在场数组中只隔 32 字节，却属于不同的共享内存作用域。即便恰好调度到同一个 SM，当前实现也没有让这两个块互读共享数组。
+
+\subsection{一次启动有多少工作同时在执行}
+单个空间 kernel 启动 $38\times38=1\,444$ 块，共 $369\,664$ 个线程位置，覆盖 $360\,000$ 个有效输出。最右一列块仅有 8 列有效，最上方一排块仅有 8 行有效，右上角只有 64 个有效输出。其余 $9\,664$ 个位置仍可能参与协作装载。
+
+GPU 将可运行的块调度到 SM。一个普通块在同一 SM 上执行，SM 可同时容纳多个块。warp 调度器从就绪 warp 中发射指令。某个 warp 等待数据时，其他就绪 warp 有机会继续执行。尚未驻留的块等资源释放后再进入，网格中的相邻块没有约定的先后顺序。
+
+假设设备有 $S$ 个可用 SM，该 kernel 每个 SM 最多驻留 $b$ 块，同时驻留的上限是 $\min(1\,444,Sb)$。历史 RTX 2050 的 \id{faces} 记录给出 80 个寄存器/线程、30\,208 字节静态共享内存/块、$b=3$，以及每 SM 最多 1\,536 个线程。理论占用率上限为
+\[
+ \frac{3\times256}{1\,536}=50\%.
+\]
+这个量反映驻留能力。它不能单独说明计算单元利用率、实际驻留水平或瓶颈。换卡或改编译选项后，需重新读取资源数据。调度语义可对照
+\href{https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html}{NVIDIA CUDA 编程模型}。
+
+\section{在块内准备一个可重复读取的邻域}\label{sec:tile}
+\src{\id{weno3/tiling.cuh} 中的 \id{weno3_tiled_rhs} 和 \id{weno3_tile_flux}，\id{common/euler_2d.cuh} 的边界采样函数。}
+\subsection{为什么输出边长 16，输入边长 20}
+计算 $(i,j)$ 的右面，左侧重构读列 $i-1,i,i+1$，右侧重构读列 $i,i+1,i+2$。左面的模板往左移一格，两个面合在一起需要 $i-2$ 到 $i+2$。上下方向相同。单格实际使用半径为 2 的十字形模板，共 9 个不同单元。
+
+\figstart
+\begin{tikzpicture}[x=.75cm,y=.75cm,font=\small]
+\fill[Sky] (0,2) rectangle (5,3);
+\fill[Sky] (2,0) rectangle (3,5);
+\fill[Teal] (2,2) rectangle (3,3);
+\draw[step=1,Rule] (0,0) grid (5,5);
+\node[text=white] at (2.5,2.5) {$U$};
+\foreach \n/\off in {0/-2,1/-1,3/+1,4/+2}{
+ \node at (\n+.5,2.5) {$\off$};
+ \node at (2.5,\n+.5) {$\off$};}
+\draw[Ochre,line width=1.7pt] (3,2)--(3,3);
+\node at (2.5,-.65) {单元模板};
+\draw[flow] (5.5,2.5)--(7,2.5);
+\begin{scope}[shift={(6cm,0cm)},x=.19cm,y=.19cm]
+\fill[Sand] (0,0) rectangle (20,20);
+\fill[Mint] (2,2) rectangle (18,18);
+\draw[step=1,Rule,very thin] (0,0) grid (20,20);
+\draw[Teal,thick] (2,2) rectangle (18,18);
+\node[fill=Mint,inner sep=2pt] at (10,10) {$16\times16$};
+\node at (10,-2.55) {共享数组 $20\times20$};
+\draw[flow] (25,17) -- (19,17);
+\node[anchor=west,text=Ochre] at (25,17) {两层外圈};
+\draw[flow] (25,6) -- (16,6);
+\node[anchor=west,text=Teal] at (25,6) {输出区域};
+\end{scope}
+\end{tikzpicture}
+\figend{左图数字是相对中心的偏移。右图把整个块的输入补成矩形，便于规则装载。}
+
+每边补两层称为 halo。完整块的输入数组为 $(16+2+2)^2=400$ 格。四个角共 $4\times2\times2=16$ 格不在任何有效输出的十字模板内，当前代码仍统一装载。只跳过这些角，完整块最多少搬 $16/400=4\%$ 的状态，额外的索引与分支是否划算要实测。
+
+\subsection{256 个线程怎样填满 400 个位置}
+\begin{lstlisting}[language=C++]
+__shared__ double4 states[20 * 20];
+const int lane = threadIdx.y * 16 + threadIdx.x;
+for (int s = lane; s < 400; s += 256) {
+    const int x = x0 + s % 20 - 2;
+    const int y = y0 + s / 20 - 2;
+    states[s] = pack_tile_state(
+        fp_cuda_sample_cell_2d(cells, nx, ny, x, y, periodic));
+}
+__syncthreads();
+\end{lstlisting}
+这段等价节选将模板常量展开成数字。块内编号 0 至 143 各搬两格，144 至 255 各搬一格。每次采样从当前场取一个四分量状态，转成 \id{double4} 写入共享数组。周期边界把 $-1$ 列映射到 599 列，流出边界将坐标截到最近的有效格。没有单独在主机上生成一圈边界数组。
+
+块 A 的起点是 $(16,16)$，共享数组起点对应 $(14,14)$。把输出位置和搬运任务分开追踪：
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+本块线程编号 & 负责写入的共享位置 & 对应的全局坐标与后续用途\\
+\midrule
+79 & \id{states[79]}、\id{states[335]} & 搬入 $(33,17)$ 与 $(29,30)$，最终输出 $(31,20)$。\\
+137 & \id{states[137]}、\id{states[393]} & 搬入 $(31,20)$ 与 $(27,33)$，前者正是线程 79 的中心值。\\
+138 & \id{states[138]}、\id{states[394]} & 搬入 $(32,20)$ 与 $(28,33)$，前者落在 A 的右侧 halo。\\
+\bottomrule
+\end{tabularx}
+
+第一道 \id{__syncthreads()} 让本块线程等到整块装载完成。之后 \id{interior} 指向 \id{states[42]}，它对应块的第一个内部单元。对线程 79，中心位置为 $42+4\times20+15=137$。沿 $x$ 移动一格加减 1，沿 $y$ 移动一格加减 20。
+
+\subsection{两个块究竟复用了哪些源地址}
+\figstart
+\begin{tikzpicture}[x=.335cm,y=1cm,font=\small]
+\foreach \x/\barname in {0/14,2/16,16/30,18/32,20/34,34/48,36/50}{
+ \draw[Rule,dashed] (\x,-.1)--(\x,2.55);
+ \node[above,font=\footnotesize] at (\x,2.55) {\barname};}
+\fill[Sky] (0,1.5) rectangle (20,2.25);
+\fill[Mint] (16,.25) rectangle (36,1);
+\fill[Sand] (16,1.5) rectangle (20,2.25);
+\fill[Sand] (16,.25) rectangle (20,1);
+\draw[Ink] (2,1.5) rectangle (18,2.25);
+\draw[Teal] (18,.25) rectangle (34,1);
+\node[anchor=east] at (-.5,1.875) {块 A};
+\node[anchor=east] at (-.5,.625) {块 B};
+\node at (9,1.875) {输出列 16 至 31};
+\node at (27,.625) {输出列 32 至 47};
+\draw[Ochre,thick] (16,.14) rectangle (20,2.36);
+\node[text=Ochre] at (18,-.45) {输入重叠区 $[30,34)$};
+\end{tikzpicture}
+\figend{上方数字是列分界，区间左闭右开。实线内框标出每块的输出范围，底色覆盖各自的输入范围。}
+
+块 A 从当前场读取第 14 至 33 列，块 B 读取第 30 至 49 列。两块都需要第 30 至 33 列和第 14 至 33 行的交集，共 $4\times20=80$ 个相同源单元。两个块独立写各自的 \id{states}。后一份读取有机会命中 L2，但调度顺序和缓存替换都没有固定保证。
+
+\section{从四个输入单元算出一个界面通量}\label{sec:face}
+\src{\id{weno3/spatial.cuh}，\id{common/weno_weights.cuh}，\id{common/euler_2d.cuh}。}
+\subsection{左右重构各自看哪三个数}
+仍看列 31 和 32 之间的面，令 $i=31$，省略行号。共享位置 136 至 139 对应列 30 至 33。以任意一个守恒分量 $q$ 为例，左侧候选多项式和光滑指标是
+\begin{align*}
+ P_0^-&=-\tfrac12 q_{i-1}+\tfrac32 q_i,&
+ P_1^-&=\tfrac12(q_i+q_{i+1}),\\
+ \beta_0^-&=(q_i-q_{i-1})^2,&
+ \beta_1^-&=(q_{i+1}-q_i)^2 .
+\end{align*}
+右侧从另一边接近同一个面，
+\begin{align*}
+ P_0^+&=\tfrac12(q_i+q_{i+1}),&
+ P_1^+&=\tfrac32 q_{i+1}-\tfrac12 q_{i+2},\\
+ \beta_0^+&=(q_{i+1}-q_i)^2,&
+ \beta_1^+&=(q_{i+2}-q_{i+1})^2 .
+\end{align*}
+左侧线性权重为 $(1/3,2/3)$，右侧为 $(2/3,1/3)$。两边各自计算以下权重。先用 WENO-Z 形式计算非线性权重，再做映射，
+\[
+ \tau=|\beta_0-\beta_1|,\qquad
+ \alpha_r=d_r\left[1+\left(\frac{\tau}{10^{-6}+\beta_r}\right)^2\right],
+ \qquad\omega_r=\frac{\alpha_r}{\alpha_0+\alpha_1}.
+\]
+\[
+ g_d(\omega)=\frac{\omega(d+d^2-3d\omega+\omega^2)}{d^2+\omega(1-2d)},
+ \qquad\widetilde\omega_r=g_{d_r}(\omega_r),\qquad
+ q_{\mathrm{face}}=\frac{\sum_{r=0}^1\widetilde\omega_rP_r}
+                     {\sum_{r=0}^1\widetilde\omega_r}.
+\]
+映射分母绝对值小于 $10^{-14}$ 时保留映射前的权重。四个守恒分量逐个重构，每个分量都用自己的光滑指标。直接拿密度的权重复用给动量和能量会改变算法。
+
+\focus{可以手算的检查。} 若四个输入依次为 $1.0,1.1,1.2,1.3$，左右两侧的候选值均为 $1.15$，最终也应给出 $1.15$。若左侧模板跨过陡变，较大的差分平方会降低对应候选的相对权重。两侧重构值此时可能不同，接下来需要用它们共同决定穿过面的通量。
+
+\subsection{正性检查与 HLLC 分支}
+得到左右状态 $\state_L,\state_R$ 后，先检查分量有限、$\rho>0$ 且由守恒量反算出的压力为正。失效的一侧退回该侧原单元平均值。这里的可接受性检查直接使用重构状态，与前面计算波速时给密度和压力设置下限的用途不同。
+
+二维 Euler 方程的物理通量是
+\[
+ \Fx(\state)=
+ \begin{pmatrix}\rho u\\ \rho u^2+p\\ \rho uv\\ (E+p)u\end{pmatrix},
+ \qquad
+ \Gy(\state)=
+ \begin{pmatrix}\rho v\\ \rho uv\\ \rho v^2+p\\ (E+p)v\end{pmatrix}.
+\]
+以 $x$ 面为例，HLLC 先估算最左、最右信号速度
+\[
+ S_L=\min(u_L-c_L,u_R-c_R),\qquad
+ S_R=\max(u_L+c_L,u_R+c_R).
+\]
+若 $S_L\ge0$，直接取 $\Fx_L$。若 $S_R\le0$，直接取 $\Fx_R$。其余情形令 $D=\rho_L(S_L-u_L)-\rho_R(S_R-u_R)$。当 $|D|<10^{-14}$ 时，代码改用局部耗散通量
+\[
+ \widehat{\Fx}=\tfrac12(\Fx_L+\Fx_R)-\tfrac12
+ \max(|u_L|+c_L,|u_R|+c_R)(\state_R-\state_L).
+\]
+一般情况下，接触波速度为
+\[
+ S_M=\frac{p_R-p_L+\rho_Lu_L(S_L-u_L)-\rho_Ru_R(S_R-u_R)}{D}.
+\]
+若 $S_M\ge0$ 选择 $K=L$，否则选择 $K=R$。用对应星区状态修正物理通量：
+\begin{align*}
+ \rho_K^*&=\rho_K\frac{S_K-u_K}{S_K-S_M},\\
+ E_K^*&=\rho_K^*\left[\frac{E_K}{\rho_K}+(S_M-u_K)
+    \left(S_M+\frac{p_K}{\rho_K(S_K-u_K)}\right)\right],\\
+ \state_K^*&=(\rho_K^*,\rho_K^* S_M,\rho_K^*v_K,E_K^*)^{\mathsf T},\\
+ \widehat{\Fx}&=\Fx_K+S_K(\state_K^*-\state_K).
+\end{align*}
+$y$ 面以 $v$ 为法向速度，比较下侧和上侧状态，切向速度 $u$ 保留在 $x$ 动量分量中。代码分别实现了两个方向。分析分支代价时，应在平滑算例和间断算例上分别检查 warp 的执行情况。
+
+\section{从共享面表到本格变化率}\label{sec:rhs}
+\src{\id{weno3/tiling.cuh} 的 \id{share_faces} 分支，\id{weno3/spatial.cuh} 的 \id{weno3_flux_divergence}。}
+\subsection{为什么共享面通量能减少重算}
+若每个有效线程各自求四个面，内部的一张面通常会被相邻两个线程各算一次。一个 $16\times16$ 完整块需要 $4\times256=1\,024$ 次面计算。共享后，每行只有 17 个不同的 $x$ 面，每列只有 17 个不同的 $y$ 面：
+\[
+ N_{\rm face}=17\times16+16\times17=544.
+\]
+这里一次面计算含有左右重构、可接受性检查和 HLLC。省去的 480 次面计算比单纯少读几个邻居更值得关注。
+
+\begin{tabularx}{\linewidth}{@{}l Y r r r@{}}
+\toprule
+路径 & 当前块显式保存的共享数据 & 面计算次数 & 共享字节 & 块内屏障\\
+\midrule
+\id{off} & 直接从当前场采样，无显式共享表。 & 1\,024 & 0 & 0\\
+\id{state} & \id{states[400]} & 1\,024 & 12\,800 & 1\\
+\id{faces} & 再加 \id{fx[272]} 和 \id{fy[272]} & 544 & 30\,208 & 2\\
+\bottomrule
+\end{tabularx}
+
+以上按空间 kernel 的一个完整块、一个 RK 阶段计算。每张面表存放四分量双精度通量，额外容量为 $2\times272\times32=17\,408$ 字节。共享内存按块分配，尾块也预留同样的静态空间。
+
+\subsection{面编号与输出编号各自怎样分配}
+\id{faces} 让每个线程从 $f=\ell$ 开始，每次加 256，直到 $f\ge272$。线程 0 至 15 还处理第二个编号。一个 $f$ 分别解码为两张表上的位置：
+\[
+ (i_x,j_x)=(f\bmod17,\lfloor f/17\rfloor),\qquad
+ (i_y,j_y)=(f\bmod16,\lfloor f/16\rfloor).
+\]
+例如线程 84 得到 $x$ 面坐标 $(16,4)$。它读取块 A 的第 20 行、全局第 30 至 33 列，求出第 31 与 32 列间的通量，存入 \id{fx[84]}。此时线程 79 还不能假设这个面已经就绪。
+
+\figstart
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[Mint] (-1.55,-1.05) rectangle (1.55,1.05);
+\fill[Sky] (-4.65,-1.05) rectangle (-1.55,1.05);
+\fill[Sand] (1.55,-1.05) rectangle (4.65,1.05);
+\draw[Rule] (-4.65,-1.05) rectangle (4.65,1.05);
+\draw[Teal,very thick] (-1.55,-1.05) rectangle (1.55,1.05);
+\draw[Ochre,line width=1.5pt] (1.55,-1.35)--(1.55,1.35);
+\node[align=center] at (-3.1,0) {$(30,20)$\\块 A};
+\node[align=center] at (0,0) {$(31,20)$\\线程 79};
+\node[align=center] at (3.1,0) {$(32,20)$\\块 B};
+\node at (0,1.55) {\id{fy[95]}};
+\node at (0,-1.55) {\id{fy[79]}};
+\node[anchor=east] at (-1.95,1.85) {\id{fx[83]}};
+\node[anchor=west,text=Ochre] at (1.95,1.85) {\id{fx[84]}};
+\draw[flow] (-2.05,1.65)--(-1.55,.68);
+\draw[flow,draw=Ochre] (2.05,1.65)--(1.55,.68);
+\node[text=Muted] at (0,-2.23) {面表编号均属于块 A。块 B 把同一条橙色界面存入自己的 \id{fx[68]}。};
+\end{tikzpicture}
+\figend{线程 79 的四个面。块内的左面由两个单元共用，跨块的右面由两侧独立计算。}
+
+第二道 \id{__syncthreads()} 保证所有有效面已写好。令 $a=17t_y+t_x$、$b=16t_y+t_x$，线程从 \id{fx} 取 $a$ 和 $a+1$，从 \id{fy} 取 $b$ 和 $b+16$。有限体积空间算子为
+\begin{equation}\label{eq:rhs}
+ \rhsop_{i,j}(\state)=
+ -\frac{\widehat{\Fx}_{i+1/2,j}-\widehat{\Fx}_{i-1/2,j}}{\Delta x}
+ -\frac{\widehat{\Gy}_{i,j+1/2}-\widehat{\Gy}_{i,j-1/2}}{\Delta y}.
+\end{equation}
+对于 $(31,20)$，$a=83$、$b=79$。把数组下标代回式~\eqref{eq:rhs} 就得到
+\[
+ \rhsop_{31,20}=
+ -\frac{\mathrm{fx}[84]-\mathrm{fx}[83]}{\Delta x}
+ -\frac{\mathrm{fy}[95]-\mathrm{fy}[79]}{\Delta y}.
+\]
+每一项都是四分量向量。若左右面相等、上下面相等，变化率为零。这里还没有乘 $\Delta t$，写出的 RHS 表示单位时间内的变化。
+
+\subsection{尾块的有效单元少，为什么还要保留所有线程}
+令 $w,h$ 为尾块有效宽高。面生产者只在 $i_x\le w,\ j_x<h$ 或 $i_y<w,\ j_y\le h$ 时写入对应表。右上角 $w=h=8$，共需要 $9\times8+8\times9=144$ 次面计算。以该块的线程 8 为例，它的输出列 $t_x=8$ 越界，却需要生产第一行最右端的 \id{fx[8]}。因此线程要先参加装载和面计算，经过第二道屏障后才允许跳过无效输出。外层 kernel 还会检查坐标，防止越界写回。
+
+\focus{把尾块也算进去。} 每个有效网格行都被分成 38 段，每段比单元数多一个 $x$ 面。因此整场每阶段需要 $600(600+38)$ 个 $x$ 面，$y$ 方向同理。总计 $765\,600$ 次，相对直接路径的 $1\,440\,000$ 次少约 $46.83\%$。块间公共面已经包含在两块各自的计数内。这个数是计算次数的推导，不能直接当成时间降幅。
+
+\section{三个阶段如何推进，数据在哪里交接}\label{sec:rk}
+\src{\id{weno3/split.cuh}，\id{weno3/fused.cuh}，\id{common/rk_cell.cuh}，\id{common/rk_updates.cu}。}
+\subsection{从一次变化率走到完整的时间步}
+记本步输入为 $\state^n$，$\rhsop$ 由式~\eqref{eq:rhs} 给出，时间步由式~\eqref{eq:dt} 决定。三阶 SSP Runge--Kutta 依次计算
+\begin{align}
+ \state^{(1)}&=\state^n+\Delta t\,\rhsop(\state^n),\label{eq:one}\\
+ \state^{(2)}&=\tfrac34\state^n+\tfrac14
+     \bigl(\state^{(1)}+\Delta t\,\rhsop(\state^{(1)})\bigr),\label{eq:two}\\
+ \state^{n+1}&=\tfrac13\state^n+\tfrac23
+     \bigl(\state^{(2)}+\Delta t\,\rhsop(\state^{(2)})\bigr).\label{eq:three}
+\end{align}
+后两式都需要原始的 $\state^n$。即使第一次更新已经得到新值，整个时间步结束前也必须保留 \id{d_field}。每次更新后邻居的状态发生了变化，所以三个阶段必须重新计算空间项。
+
+\begin{tabularx}{\linewidth}{@{}c l Y l@{}}
+\toprule
+顺序 & 工作 & 输入数组 & 输出数组\\
+\midrule
+1 & 空间项 1 & \id{d_field} 的邻域 & \id{d_rhs1}\\
+2 & 式~\eqref{eq:one} & \id{d_field}、\id{d_rhs1} & \id{d_stage1}\\
+3 & 空间项 2 & \id{d_stage1} 的邻域 & \id{d_rhs2}\\
+4 & 式~\eqref{eq:two} & \id{d_field}、\id{d_stage1}、\id{d_rhs2} & \id{d_stage2}\\
+5 & 空间项 3 & \id{d_stage2} 的邻域 & \id{d_rhs3}\\
+6 & 式~\eqref{eq:three} & \id{d_field}、\id{d_stage2}、\id{d_rhs3} & \id{d_next}\\
+\bottomrule
+\end{tabularx}
+
+\subsection{同一个下标，三个不同的执行者}
+第一阶段，空间 kernel 中的线程 79 写 \id{d_rhs1[12031]}。随后一维更新 kernel 用块 46 的线程 255 读取相同下标的初值和 RHS，写出 \id{d_stage1[12031]}。下一次空间 kernel 又把这格当作邻域输入。块 A 的线程 137 将其装进 \id{states[137]}，块 B 的线程 121 将其装进自己的 \id{states[121]}。两个共享位置来自同一个全局地址。
+
+\figstart
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[chip,text width=3.3cm] (one) at (0,0) {块 A，线程 79\\计算当前格 RHS};
+\node[chip,fill=Sand,text width=3.3cm] (two) at (4.85,0) {\id{d_rhs1[12031]}\\全局数组};
+\node[chip,text width=3.65cm] (three) at (9.85,0) {一维块 46，线程 255\\执行首次更新};
+\node[chip,fill=Sand,text width=4.15cm] (four) at (4.85,-1.95) {\id{d_stage1[12031]}\\已更新的同一格};
+\node[chip,fill=Mint,text width=4.2cm] (five) at (1.25,-3.95) {下一阶段，块 A\\线程 137 装入共享位置 137};
+\node[chip,fill=Mint,text width=4.2cm] (six) at (8.45,-3.95) {下一阶段，块 B\\线程 121 装入共享位置 121};
+\draw[flow] (one)--(two);
+\draw[flow] (two)--(three);
+\draw[flow] (three.south)|-(four.east);
+\draw[flow] (four.south)--++(0,-.35)-|(five.north);
+\draw[flow] (four.south)--++(0,-.35)-|(six.north);
+\end{tikzpicture}
+\figend{从第一阶段 RHS 到第二阶段邻域。橙色表示跨 kernel 保留的数组元素，绿色表示两份独立的块内副本。}
+
+\subsection{每一级存储分别承担什么任务}
+\begin{tabularx}{\linewidth}{@{}P{26mm} Y Y@{}}
+\toprule
+存储位置 & 代码里怎样识别 & 本例中的作用与限制\\
+\midrule
+寄存器 & 局部标量和短向量由编译器分配。 & 候选值、波速和权重可能留在寄存器。若溢出，需检查 local memory 访问。\\
+共享内存 & \id{__shared__} 声明的数组。 & 本块协作读写 \id{states}、\id{fx}、\id{fy}，作用域到该块结束。\\
+全局内存 & \id{cudaMalloc} 返回的设备地址所指区域。 & 保存阶段场和未融合 RHS。指针变量本身和它指向的数据可以处于不同位置。\\
+L1、L2 & 普通数组名不指定命中层级。 & L1 靠近 SM，L2 可在多个 SM 间复用数据。命中受访问方式和其他请求影响。\\
+设备 DRAM & 全局数组的底层显存。 & 显存控制器实际搬运多少字节要读计数器。不同显卡所用显存类型可以不同。\\
+\bottomrule
+\end{tabularx}
+
+\focus{同一阶段的缓存复用。} 两个块读取重叠的 halo 时，可以先后请求同一批地址。只要相关数据还在缓存中，就有机会省去底层读取。其他块的并发访问也会引发替换。共享分块减少重复请求后，剩余请求的命中率可能下降，即使总 DRAM 字节数和运行时间都下降了。应把命中率、请求量与时间一起看。
+
+\focus{跨阶段的可见性。} 下一阶段需要新写出的 \id{d_stage1}，其数据可能仍在缓存层级中。保证读到新值的是同一流中的执行顺序或图中的依赖边。全局地址上的写入无需由程序显式刷回 DRAM 后再读取。当前代码也没有通过共享内存把一个 SM 上的块直接连接到另一个 SM。
+
+\subsection{融合消除了哪一段读写}
+打开 \id{FP_WENO_FUSE_RK=1}，每一对空间计算和本格更新合并为一个二维 kernel。融合版得到局部 \id{rhs} 后立即调用 \id{rk_cell}。下面是省略几何参数后的等价写法：
+\begin{lstlisting}[language=C++]
+const auto rhs = weno3_tiled_rhs<share_faces>(current, ...);
+if (i < nx && j < ny) {
+    const auto idx = j * nx + i;
+    out[idx] = rk_cell<stage>(base[idx], current[idx], rhs, dt);
+}
+\end{lstlisting}
+每步含 CFL 的 kernel 数从 7 减到 4，工作区少 $3B=34.56$ MB，三次 RHS 整场写入和三次读取合计减少 $6B=69.12$ MB 的逻辑访问。这个估算只涵盖被移除的 RHS 数组，编译器生成的其他访存可能改变。
+
+跨阶段仍保留 \id{d_stage1}、\id{d_stage2}。若直接把三个阶段拼进一个普通 kernel，当前块可能已经需要邻块的第一阶段结果，而邻块甚至还没有被调度。当前实现利用 kernel 边界解决这个依赖。进一步合并需要重新设计跨块同步或扩大邻域并做冗余计算。
+
+\section{主机提交、图重放与结果回传}\label{sec:graph}
+\src{\id{weno3/launch.cuh} 的 \id{RkGraph::submit}、\id{replay}，\id{weno3/solver.cu} 的步末逻辑。}
+\subsection{三种提交方式分别等待什么}
+以下均关闭 \id{FP_PHASE_PROFILE}。三种模式使用相同数值公式，区别在于主机提交与同步。表中的等待次数仅统计 RK 部分，不包含每步读回 CFL 标量的等待。
+
+\begin{tabularx}{\linewidth}{@{}l Y r@{}}
+\toprule
+启动方式 & 提交顺序与显式同步点 & 每步 RK 等待\\
+\midrule
+\id{baseline} & 按阶段提交。每个独立更新或融合阶段后调用 \id{cudaDeviceSynchronize}。 & 3 次\\
+\id{stream} & 在同一默认流中连续提交，步末调用 \id{cudaStreamSynchronize}。 & 1 次\\
+\id{graph} & 按依赖链重放 RK 节点，步末等待默认流。CFL 保留在图外。 & 1 次\\
+\bottomrule
+\end{tabularx}
+
+\id{stream} 路径减少了 CPU 中途停下来等待的次数。后续 kernel 可以提前排进同一个流，仍要按依赖顺序执行。若开启逐阶段计时，求解器会额外同步，导致时间线变化。当前实现明确拒绝同时开启 Graph 与逐阶段计时。
+
+\subsection{为什么维护两张图}
+用 $A,B$ 表示两份固定的设备分配，\id{d_field} 和 \id{d_next} 是指向它们的主机端指针。每步结束交换两个指针。因而第一步读 $A$ 写 $B$，第二步读 $B$ 写 $A$，第三步又回到第一种方向。
+
+\begin{tabularx}{\linewidth}{@{}c c c c Y@{}}
+\toprule
+步号 & 图索引 & 输入 & 输出 & 本次图操作\\
+\midrule
+0 & 0 & $A$ & $B$ & 首次建立节点链、实例化、启动。\\
+1 & 1 & $B$ & $A$ & 为相反的指针方向建立第二张图。\\
+2 & 0 & $A$ & $B$ & 复用图 0，与图 0 上次的 $\Delta t$ 比较。\\
+3 & 1 & $B$ & $A$ & 复用图 1，必要时更新节点参数。\\
+\bottomrule
+\end{tabularx}
+
+源码用 \id{step} 对 2 取余选择图。首次 \id{submit} 用 \id{cudaGraphAddKernelNode} 加入节点，每个节点依赖前一个节点。分开更新时每张图有 6 个节点，融合时有 3 个。图已实例化且步长改变时，调用 \id{cudaGraphExecKernelNodeSetParams} 修改三个携带 $\Delta t$ 的节点。每步只发起一次 \id{cudaGraphLaunch}。
+
+\focus{图重放与融合可以组合。} 图重放减少重复提交依赖链的主机开销。融合改变 kernel 内的数据寿命，省去部分中间数组。图中不同节点仍有各自的线程块、寄存器和共享内存。参见
+\href{https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html}{NVIDIA CUDA Graphs}。
+
+\subsection{步末、最后一次拷贝和清理}
+\begin{lstlisting}[language=C++]
+std::swap(d_field, d_next);
+time += dt;
+++step;
+\end{lstlisting}
+这三行只改变主机侧变量，没有搬动整场。若 \id{time} 达到终止时刻，或者 \id{step} 达到 \id{max_steps}，循环结束。因此复核输出时既要看步数，也要看真正达到的 \id{result.final_time}。
+
+CPU 扩展 \id{result.field.cells}，从此时的 \id{d_field} 回传最终场。该指针始终指向最新结果，无需在奇偶步之间另写判断。随后 \id{buffers.reset()} 触发清理，释放已分配的缓冲区。离开函数时两份图对象的析构函数释放相应图资源。主机端用实际终止时间构造高斯精确解，比较密度误差。\id{--output=none} 跳过 CSV 文件写入，仍保留最终场回传和误差计算。
+
+\subsection{用一次历史运行核对时间线}
+\src{\id{results/nsight/profile_20261202/nsys_api.csv}，\id{src/core/csv_writer2d.cpp}。}
+沿用单流、分开更新、65 步的示例。表中计数包括主机启动时的设备探测，便于与整个进程的 API 记录直接比较。
+
+\begin{tabularx}{\linewidth}{@{}l Y r@{}}
+\toprule
+主机 API & 每一项从哪里来 & 记录次数\\
+\midrule
+\id{cudaLaunchKernel} & 启动检查 1 次，求解每步 $1+3+3$ 次。 & 456\\
+\id{cudaMemcpy} & 标志回传 1 次，初始场和终场各 1 次，每步 2 个标量。 & 133\\
+\id{cudaMemset} & 标志清零 1 次，每步两个最大值清零。 & 131\\
+\id{cudaMalloc} & 标志 1 次，7 份场和 2 个标量各 1 次。 & 10\\
+\id{cudaStreamSynchronize} & 每个时间步的 RK 链末尾 1 次。 & 65\\
+\bottomrule
+\end{tabularx}
+
+仅统计求解器显式 H2D 与 D2H 的有效载荷，两次整场共 $23\,040\,000$ 字节，65 步的标量共 $1\,040$ 字节，合计 $23\,041\,040$ 字节。这个数不包含 GPU 内部读写、驱动开销和 kernel 参数。单靠传输字节和主机等待时长无法反推出纯通信占比。
+
+\section{性能证据与下一轮实验}\label{sec:perf}
+\src{\id{CUDA_EXPERIMENTS.md}，\id{results/nsight/profile_20261202/} 下的 \id{kernel_summary.csv}、\id{weno3_600_events_1.log} 和 \id{weno3_600_ncu.log}。}
+\subsection{先确定最值得分析的 kernel}
+以下是项目保留的 RTX 2050、WSL2 历史记录。与正文相同，使用 $600\times600$ 网格、65 步、\id{faces}、\id{stream}、单独 RK 更新和逐线程 CFL。计时程序用同一流中的 CUDA Event 包围各次启动，三轮分别汇总并取中位数。占比按每轮求解 kernel 时间之和归一化，再对各轮比例取中位数。
+
+\begin{tabularx}{\linewidth}{@{}Y r r r@{}}
+\toprule
+工作内容 & 调用数 & 累计时间中位数（ms） & 占比中位数\\
+\midrule
+两方向 CFL 最大值 & 65 & 100.346 & 1.341\%\\
+\textbf{分块空间计算，复用面通量} & \textbf{195} & \textbf{7\,304.958} & \textbf{97.514\%}\\
+第一阶段更新 & 65 & 25.315 & 0.338\%\\
+第二阶段更新 & 65 & 29.983 & 0.401\%\\
+第三阶段更新 & 65 & 30.379 & 0.406\%\\
+\bottomrule
+\end{tabularx}
+
+无插桩的独立求解器计时中位数为 $7.563$ 秒。它包含分配、初值上传、循环、回传和设备数组释放，不包括前面的 CPU 建场、设备探测、后续 CSV 和误差计算。计时结束后图对象才析构。上述事件占比只描述 GPU 求解 kernel 的时间构成，不能直接当成整个进程的占比。
+
+\focus{从数据得出的第一步。} 先在 \id{fp_cuda_weno3_tiled_rhs_kernel} 内区分重构、HLLC、共享内存和同步开销。假设各项互不影响，即使把 CFL 耗时全部去掉，仅按已计时的 kernel 估算，整体加速也约为 $1/(1-0.01341)=1.014$ 倍。若空间部分缩短 10\%，同一口径下则约为 $1/(1-0.97514\times0.1)=1.108$ 倍。两者都是用于安排优先级的估算。
+
+\subsection{用同一组对照拆开两种复用收益}
+另一次五轮分块对照使用相同算例，固定普通单流、分开更新和原始 CFL。下图来自同一组测量，计算加速比时以该组的 \id{off} 耗时为基准。
+
+\figstart
+\begin{tikzpicture}[x=.71cm,y=.89cm,font=\small]
+\foreach \x in {0,3,6,9,12}{
+ \draw[Rule,thin] (\x,-.45)--(\x,2.52);
+ \node[below,text=Muted] at (\x,-.46) {\x};}
+\foreach \y/\barname/\barvalue/\barcolour in {2/off/12.828/Ink,1/state/12.204/Muted,0/faces/7.448/Teal}{
+ \node[anchor=east] at (-.18,\y) {\texttt{\barname}};
+ \fill[\barcolour] (0,\y-.24) rectangle (\barvalue,\y+.24);
+ \node[anchor=west,font=\small\bfseries,text=\barcolour] at (\barvalue+.12,\y) {\barvalue};}
+\node[anchor=west,text=Muted] at (13,-.77) {秒};
+\end{tikzpicture}
+\figend{三种空间计算路径的求解器耗时中位数。柱长从零开始，越短越快。}
+
+只共享状态时，耗时从 $12.828$ 秒降到 $12.204$ 秒。再共享面通量后降到 $7.448$ 秒，相对直接路径加速约 $1.72$ 倍。减少重复面计算与这次加速相符，但同时变化的还有共享访问、寄存器和屏障行为。要分离它们各自的影响，需要进一步采集设备指标。
+
+\subsection{哪些结论还缺硬件证据}
+历史 Nsight Systems 报告只有主机 API 记录。65 次 \id{cudaStreamSynchronize} 累计约 $7.426$ 秒，其中包含主机等待 GPU 执行的时间。若再加上 GPU 的事件时间，就会重复计数。历史 Nsight Compute 日志给出 \id{ERR_NVGPUCTRPERM}，当时没有权限读取硬件计数器。现有记录无法给出具体的 L2 命中率、实际占用率、共享内存冲突或 DRAM 字节数。
+
+\begin{tabularx}{\linewidth}{@{}P{31mm} Y Y@{}}
+\toprule
+待验证的问题 & 需要一起看的证据 & 证据支持后再尝试的改动\\
+\midrule
+空间计算受算术限制吗 & 查看源代码行热点、双精度管线、除法与开方指令、就绪 warp 情况。 & 检查重复的状态转换和波速计算，评估复用临时量增加的寄存器压力。\\
+共享表有额外代价吗 & 对比共享访问、冲突、屏障等待、寄存器数和实际占用率。 & 若明确有冲突，再改变面表步幅或分量布局，保持面编号与边界逻辑一致。\\
+全局流量是否真减少 & 对比 L2 请求量、命中率、DRAM 读写字节、时间和溢出访问。 & 固定分块再比较融合。若节省流量却变慢，检查新增指令与资源占用。\\
+主机提交会拖慢 GPU 吗 & 查 GPU 时间线是否有空隙，并检查图节点更新与实例化耗时。 & 保持相同数值路径，独立比较单流和图重放的无插桩总时间。\\
+\bottomrule
+\end{tabularx}
+
+指标口径可查阅
+\href{https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#memory-tables}{Nsight Compute 内存分析指南}。
+若需要从源代码行定位算术热点，可另用带行号信息的 Release 构建，在有权限的 GPU 上追加源码和调度分析。现有分块采集脚本只覆盖部分指标。
+
+\section{复现实验和核对源码}\label{sec:run}
+\src{\id{experiments/cuda_variants.py}，\id{experiments/profile_cuda.sh}，\id{include/phase_profiler.h}。}
+\subsection{在目标 GPU 上复现示例}
+以下 Bash 命令从项目根目录执行。假定可见的首张 GPU 就是目标型号，CUDA Toolkit、CMake 和 Python 已就绪。若节点混用多种 GPU，请先核对目标架构。检查配置输出中的 CUDA 启用状态。
+
+\begin{lstlisting}
+nvidia-smi --query-gpu=name,compute_cap,driver_version --format=csv
+arch=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader \
+       | head -n 1 | tr -d '. ')
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+      -DFP_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="$arch"
+cmake --build build --parallel 4
+\end{lstlisting}
+
+\begin{lstlisting}
+unset FP_PHASE_PROFILE
+FP_CUDA_TIMING=1 FP_CUDA_BLOCK_CFL=0 FP_WENO3_LAUNCH=stream \
+FP_WENO3_TILE=faces FP_WENO_FUSE_RK=0 ./build/final_project \
+  --backend=cuda --method=weno3 --problem=gaussian_advection_2d \
+  --boundary=periodic --nx=600 --ny=600 --cfl=0.4 \
+  --final_time=0.0125 --output=none
+\end{lstlisting}
+核对 \id{time steps}、\id{final time} 和 \id{CUDA_SOLVER_TIME}。历史示例终止于 $0.0125$，共 65 步，密度相对精确解的 $L^1$、$L^2$、$L^\infty$ 误差分别约为 $2.16\times10^{-9}$、$7.24\times10^{-9}$、$7.77\times10^{-8}$。这些数用于判断量级，版本之间的一致性用下述场校验单独判断。
+
+\subsection{先验算，再比较时间}
+\begin{lstlisting}
+python3 experiments/cuda_variants.py --compare-tiling \
+  --methods weno3 --sizes 256 600 --repeats 5 --final-time 0.0125
+python3 experiments/cuda_variants.py --compare-fusion \
+  --methods weno3 --sizes 256 600 --repeats 5 --final-time 0.0125
+\end{lstlisting}
+\begin{enumerate}
+\item \textbf{检查数值。} 脚本先在 $33\times31$ 的非整块网格上比较高斯平流、四象限和激波气泡三个算例，终止时间为 $0.063$。先核对步数与输出文件哈希。未分块路径要求文件一致。分块路径若有差异，继续检查网格、有限性、密度和压力正性，以及各字段的缩放误差
+\[
+ \frac{|q-q_{\rm ref}|}{\max(1,|q_{\rm ref}|)}
+ \le 32\,\epsilon_{\rm machine}.
+\]
+这里 $q$ 覆盖密度、两个速度、压力和能量。小网格校验不能替代对目标网格的最终验证。
+\item \textbf{分开看对照。} 分块计时固定单流、原始 CFL 和分开更新。融合计时默认固定 \id{off}，并比较不同启动方式。要研究 \id{faces} 与融合的组合，可复制上节单次命令，只改 \id{FP_WENO_FUSE_RK} 为 1，交替运行两组、分别预热并重复计时。
+\item \textbf{保留原始样本。} 在 \id{results/cuda_variants/} 的新目录核对 \id{environment.json}、\id{field_checks.csv}、\id{samples.csv} 和 \id{summary.csv}。对照相同设备、网格、步数、构建和终止时刻下的中位数与波动范围。
+\end{enumerate}
+
+\subsection{再用 Nsight 查原因}
+\begin{lstlisting}
+FP_WENO3_TILE=faces FP_WENO_FUSE_RK=0 \
+  bash experiments/profile_cuda.sh nsys
+bash experiments/profile_cuda.sh ncu-tiling
+\end{lstlisting}
+第一条默认在 $256\times256$、终止时刻 $0.14$ 比较三种提交方式。第二条默认在 $256\times256$、终止时刻 $0.0125$ 对比三种空间路径，采集匹配的前三次空间启动。两者用于回答不同的问题，不能把脚本默认值当作正文 $600\times600$ 的测量结果。若需在目标网格上直接采集示例热点，可在具备权限的节点单独执行：
+\begin{lstlisting}
+unset FP_PHASE_PROFILE
+FP_WENO3_LAUNCH=stream FP_CUDA_BLOCK_CFL=0 \
+FP_WENO3_TILE=faces FP_WENO_FUSE_RK=0 \
+ncu --kernel-name 'regex:fp_cuda_weno3_tiled_rhs_kernel' \
+  --launch-count 3 --replay-mode application --cache-control none \
+  --section LaunchStats --section Occupancy \
+  --section MemoryWorkloadAnalysis \
+  --metrics gpu__time_duration.sum,dram__bytes_read.sum,dram__bytes_write.sum \
+  ./build/final_project --backend=cuda --method=weno3 \
+  --problem=gaussian_advection_2d --boundary=periodic \
+  --nx=600 --ny=600 --cfl=0.4 --final_time=0.0125 --output=none
+\end{lstlisting}
+采集器重放可能改变运行时间。用无插桩运行判断优化效果，再用采集结果解释原因。若 Nsight Systems 只有主机事件，先解决设备跟踪问题。若出现计数器权限错误，需在获准访问性能计数器的环境重测。
+
+\subsection{从时间线反查源码}
+\begin{tabularx}{\linewidth}{@{}P{32mm} Y@{}}
+\toprule
+想找的工作 & 搜索字符串与文件位置\\
+\midrule
+入口和整步顺序 & \id{cuda_run_weno3_2d}，见 \id{weno3/solver.cu}。\\
+两种 CFL & \id{fp_cuda_max_signal_speed_2d_kernel} 和 \id{fp_cuda_block_signal_speed_2d_kernel}，见 \id{common/weno_cfl.cu}。\\
+分开计算的空间项 & \id{fp_cuda_weno3_rhs_2d_kernel} 和 \id{fp_cuda_weno3_tiled_rhs_kernel}，见 \id{weno3/split.cuh}。分块模板参数为真时共享面通量。\\
+空间项内部 & 搜 \id{weno3_tiled_rhs}、\id{weno3_tile_flux} 和 \id{weno3_flux_divergence}，分别查看共享装载、面通量和通量差。\\
+三个独立更新 & \id{fp_cuda_add_scaled_2d_kernel}、\id{fp_cuda_rk3_stage2_2d_kernel}、\id{fp_cuda_rk3_finalize_2d_kernel}，见 \id{common/rk_updates.cu}。\\
+融合阶段 & \id{fp_cuda_weno_fused_stage_2d_kernel} 和 \id{fp_cuda_weno3_tiled_stage_kernel}，见 \id{weno3/fused.cuh}。\\
+图重放与参数更新 & \id{RkGraph::submit} 和 \id{RkGraph::replay}，见 \id{weno3/launch.cuh}。\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\focus{建议从哪一行开始改。} 先保留现有 \id{faces} 作为对照，给 \id{weno3_tile_flux} 中的状态转换和 HLLC 分支做源码级分析。若算术指令占主要成本，再试着复用同一面内已经得到的原始量。若共享访问或屏障等待更突出，就先分析 \id{states} 和两张面表。每次只改一个因素，并回到式~\eqref{eq:rhs} 检查四个面的方向、下标与正负号。
+\end{document}

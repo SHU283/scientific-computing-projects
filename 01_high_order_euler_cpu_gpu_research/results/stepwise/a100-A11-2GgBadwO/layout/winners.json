@@ -1,0 +1,130 @@
+{
+  "device": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "compute_capability": "8.0",
+    "sm_count": 108,
+    "registers_per_sm": 65536,
+    "shared_memory_per_sm": 167936,
+    "max_threads_per_block": 1024,
+    "max_threads_per_sm": 2048,
+    "cuda_toolkit_version": 12040,
+    "runtime_version": 12040,
+    "driver_version": 12040,
+    "shared_memory_per_block": 49152,
+    "max_shared_memory_optin": 166912
+  },
+  "grids": {
+    "256x256": {
+      "winner": "S0F0",
+      "env": {
+        "FP_WENO3_TILE": "faces",
+        "FP_WENO_FUSE_RK": "0",
+        "FP_WENO3_LAUNCH": "stream",
+        "FP_CUDA_CFL_MODE": "shuffle_atomic",
+        "FP_CUDA_CFL_THREADS": "256",
+        "FP_CUDA_CFL_ATOMIC": "max",
+        "FP_WENO3_FAST_ARITH": "mask54",
+        "FP_WENO3_FIXED_LAYOUT": "0",
+        "FP_WENO3_FIXED_GLOBAL": "aosoa32",
+        "FP_WENO3_FIXED_BLOCK": "16x16",
+        "FP_WENO3_FIXED_OUTPUTS": "1",
+        "FP_WENO3_FIXED_STATE_PAD": "0",
+        "FP_WENO3_FIXED_FLUX_PAD": "0"
+      },
+      "mean_ms": {
+        "S0F0": 16.576164900000002,
+        "S0F1": 16.5236442,
+        "S0F2": 16.5606321,
+        "S0F4": 16.654918,
+        "S1F0": 16.6778537,
+        "S1F1": 16.6186562,
+        "S1F2": 16.780017700000002,
+        "S1F4": 16.5452392,
+        "S2F0": 16.8965131,
+        "S2F1": 16.508307,
+        "S2F2": 16.820414,
+        "S2F4": 16.7355145,
+        "S4F0": 16.6173714,
+        "S4F1": 16.5378081,
+        "S4F2": 16.6138234,
+        "S4F4": 16.6443859
+      },
+      "speedup": 1.0
+    },
+    "600x600": {
+      "winner": "S2F1",
+      "env": {
+        "FP_WENO3_TILE": "faces",
+        "FP_WENO_FUSE_RK": "0",
+        "FP_WENO3_LAUNCH": "stream",
+        "FP_CUDA_CFL_MODE": "shuffle_atomic",
+        "FP_CUDA_CFL_THREADS": "256",
+        "FP_CUDA_CFL_ATOMIC": "max",
+        "FP_WENO3_FAST_ARITH": "mask26",
+        "FP_WENO3_FIXED_LAYOUT": "3",
+        "FP_WENO3_FIXED_GLOBAL": "aosoa32",
+        "FP_WENO3_FIXED_BLOCK": "8x32",
+        "FP_WENO3_FIXED_OUTPUTS": "1",
+        "FP_WENO3_FIXED_STATE_PAD": "2",
+        "FP_WENO3_FIXED_FLUX_PAD": "1"
+      },
+      "mean_ms": {
+        "S0F0": 60.0939225,
+        "S0F1": 61.0422278,
+        "S0F2": 60.1836546,
+        "S0F4": 61.533519500000004,
+        "S1F0": 61.9306932,
+        "S1F1": 62.6826607,
+        "S1F2": 61.3441378,
+        "S1F4": 60.7251761,
+        "S2F0": 59.9477306,
+        "S2F1": 59.901998500000005,
+        "S2F2": 61.0296565,
+        "S2F4": 62.330744,
+        "S4F0": 60.3036138,
+        "S4F1": 60.821529,
+        "S4F2": 60.2347783,
+        "S4F4": 62.2211213
+      },
+      "speedup": 1.0032039665588117
+    },
+    "1024x1024": {
+      "winner": "S1F0",
+      "env": {
+        "FP_WENO3_TILE": "faces",
+        "FP_WENO_FUSE_RK": "0",
+        "FP_WENO3_LAUNCH": "stream",
+        "FP_CUDA_CFL_MODE": "stride_atomic",
+        "FP_CUDA_CFL_THREADS": "512",
+        "FP_CUDA_CFL_BLOCKS": "216",
+        "FP_CUDA_CFL_ATOMIC": "max",
+        "FP_WENO3_FAST_ARITH": "mask58",
+        "FP_WENO3_FIXED_LAYOUT": "0",
+        "FP_WENO3_FIXED_GLOBAL": "soa",
+        "FP_WENO3_FIXED_BLOCK": "8x32",
+        "FP_WENO3_FIXED_OUTPUTS": "1",
+        "FP_WENO3_FIXED_STATE_PAD": "1",
+        "FP_WENO3_FIXED_FLUX_PAD": "0"
+      },
+      "mean_ms": {
+        "S0F0": 250.2245967,
+        "S0F1": 251.7580049,
+        "S0F2": 249.0450608,
+        "S0F4": 249.23544850000002,
+        "S1F0": 246.3518682,
+        "S1F1": 248.5157195,
+        "S1F2": 248.5398846,
+        "S1F4": 247.6320034,
+        "S2F0": 248.5714253,
+        "S2F1": 248.3291873,
+        "S2F2": 249.0454522,
+        "S2F4": 249.9167363,
+        "S4F0": 246.7684853,
+        "S4F1": 248.1448345,
+        "S4F2": 250.441021,
+        "S4F4": 250.0124748
+      },
+      "speedup": 1.0157203130964525
+    }
+  }
+}

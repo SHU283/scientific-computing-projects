@@ -1,0 +1,11 @@
+mode,stage,atom_requests,dram_read_MB,dram_write_MB,dram_GB_s,L2_hit_pct_raw,occupancy_pct,registers,smem_bytes,ld_conflicts,st_conflicts,local_ld,local_st,top_stall,stall_ratio
+atomic,1,3900,4.790016,1.5168,55.237668,96.82933,94.557343,32,0,0,0,0,0,long_scoreboard,475.646891
+cub_atomic,1,711,5.821056,1.547776,402.58042,91.171204,57.887186,32,160,0,194,0,0,long_scoreboard,5.149042
+shuffle_atomic,1,617,3.065216,0.764928,245.774127,88.488437,44.367901,33,128,0,249,0,0,long_scoreboard,9.812671
+shuffle_two_stage,1,0,5.942272,1.609856,666.677966,88.700265,61.532493,32,128,0,196,0,0,math_pipe_throttle,4.545193
+shuffle_two_stage,2,0,0.0,0.0,0.0,98.981278,11.079648,32,128,0,0,0,0,imc_miss,2.560189
+stride_two_stage,1,0,0.454144,0.14016,52.315493,99.999736,36.686358,40,128,0,68,0,0,long_scoreboard,2.880192
+stride_two_stage,2,0,0.0,0.0,0.0,98.679549,10.368946,32,128,0,0,0,0,imc_miss,3.345641
+stride_atomic,1,195,0.494336,0.138496,50.320611,100.012157,36.035362,40,128,0,38,0,0,long_scoreboard,3.891627
+cub_two_stage,1,0,5.97632,1.613312,601.969543,87.425302,63.511361,32,160,0,153,0,0,math_pipe_throttle,4.226006
+cub_two_stage,2,0,0.0,0.0,0.0,100.587906,10.934125,32,128,0,0,0,0,imc_miss,2.563336

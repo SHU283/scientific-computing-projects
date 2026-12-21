@@ -1,0 +1,88 @@
+{
+  "diagnostic_only": true,
+  "selection": "lowest mean of both paired batches",
+  "case": "gaussian_advection_2d",
+  "final_time": 0.0125,
+  "binary_sha256": "4d5b37d320a194bc0b43d528ea6bd134f5ac02c27ea80f21ec2fc08f30411ede",
+  "grids": {
+    "1024x1024": {
+      "arm": "J",
+      "solver_ms": 267.19097825,
+      "samples": 20,
+      "env": {
+        "FP_WENO3_TILE": "faces",
+        "FP_WENO_FUSE_RK": "0",
+        "FP_WENO3_LAUNCH": "stream",
+        "FP_CUDA_CFL_MODE": "stride_atomic",
+        "FP_CUDA_CFL_THREADS": "512",
+        "FP_CUDA_CFL_BLOCKS": "216",
+        "FP_CUDA_CFL_ATOMIC": "max",
+        "FP_WENO3_FAST_ARITH": "mask58",
+        "FP_WENO3_FIXED_LAYOUT": "0",
+        "FP_WENO3_FIXED_GLOBAL": "soa",
+        "FP_WENO3_FIXED_BLOCK": "8x32",
+        "FP_WENO3_FIXED_OUTPUTS": "1",
+        "FP_WENO3_FIXED_STATE_PAD": "1",
+        "FP_WENO3_FIXED_FLUX_PAD": "0",
+        "FP_WENO3_A11_ZERO_TAU": "1",
+        "FP_WENO3_A11_LOCAL": "7",
+        "FP_WENO3_A11_LB4": "1",
+        "FP_WENO3_A11_CARVEOUT": "100",
+        "FP_WENO3_A11_STAGE": "2",
+        "FP_WENO3_A11_IO": "3"
+      },
+      "bitwise_vs_B": false
+    },
+    "256x256": {
+      "arm": "D",
+      "solver_ms": 36.5341939,
+      "samples": 20,
+      "env": {
+        "FP_WENO3_TILE": "faces",
+        "FP_WENO_FUSE_RK": "0",
+        "FP_WENO3_LAUNCH": "stream",
+        "FP_CUDA_CFL_MODE": "shuffle_atomic",
+        "FP_CUDA_CFL_THREADS": "256",
+        "FP_CUDA_CFL_ATOMIC": "max",
+        "FP_WENO3_FAST_ARITH": "mask54",
+        "FP_WENO3_FIXED_LAYOUT": "0",
+        "FP_WENO3_FIXED_GLOBAL": "aosoa32",
+        "FP_WENO3_FIXED_BLOCK": "16x16",
+        "FP_WENO3_FIXED_OUTPUTS": "1",
+        "FP_WENO3_FIXED_STATE_PAD": "0",
+        "FP_WENO3_FIXED_FLUX_PAD": "0",
+        "FP_WENO3_A11_ZERO_TAU": "1",
+        "FP_WENO3_A11_LOCAL": "6",
+        "FP_WENO3_A11_STAGE": "1",
+        "FP_WENO3_A11_IO": "2"
+      },
+      "bitwise_vs_B": false
+    },
+    "600x600": {
+      "arm": "J",
+      "solver_ms": 108.56838635,
+      "samples": 20,
+      "env": {
+        "FP_WENO3_TILE": "faces",
+        "FP_WENO_FUSE_RK": "0",
+        "FP_WENO3_LAUNCH": "stream",
+        "FP_CUDA_CFL_MODE": "shuffle_atomic",
+        "FP_CUDA_CFL_THREADS": "256",
+        "FP_CUDA_CFL_ATOMIC": "max",
+        "FP_WENO3_FAST_ARITH": "mask26",
+        "FP_WENO3_FIXED_LAYOUT": "3",
+        "FP_WENO3_FIXED_GLOBAL": "aosoa32",
+        "FP_WENO3_FIXED_BLOCK": "8x32",
+        "FP_WENO3_FIXED_OUTPUTS": "1",
+        "FP_WENO3_FIXED_STATE_PAD": "2",
+        "FP_WENO3_FIXED_FLUX_PAD": "1",
+        "FP_WENO3_A11_ZERO_TAU": "1",
+        "FP_WENO3_A11_LOCAL": "7",
+        "FP_WENO3_A11_LB4": "1",
+        "FP_WENO3_A11_CARVEOUT": "100",
+        "FP_WENO3_A11_IO": "3"
+      },
+      "bitwise_vs_B": false
+    }
+  }
+}

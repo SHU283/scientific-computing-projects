@@ -1,2 +1,4 @@
-# Preserve the exact bytes of the archived submission packages.
-* -text
+* text=auto eol=lf
+*.png binary
+*.gz binary
+*.docx binary
